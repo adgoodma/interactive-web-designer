@@ -67,6 +67,7 @@
       --cp-highlight: rgba(253, 142, 161, 0.12);
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -623,6 +624,7 @@
         if (event.target.closest("[data-close-dialog]")) closeDialog();
       });
       dialog.addEventListener("keydown", event => {
+        if (event.key === "Escape") { event.preventDefault(); closeDialog(); return; }
         if (event.key !== "Tab") return;
         const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length && !el.closest("[hidden]"));
         if (!focusable.length) { event.preventDefault(); return; }
