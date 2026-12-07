@@ -1,16 +1,17 @@
 # Interactive Web Designer
 
-[**Open the interactive examples guide**](https://adgoodma.github.io/interactive-web-designer/Examples.html)
+[**Open the showcase homepage**](https://adgoodma.github.io/interactive-web-designer/) · [**Explore the examples and prompts**](https://adgoodma.github.io/interactive-web-designer/Examples.html)
 
 An AI agent skill for designing immersive, accessible interactive websites: scroll storytelling, WebGL and 3D heroes, kinetic typography, transitions, micro-interactions, Liquid Glass interfaces, glass navigation, and Power BI-style HTML reports.
 
-This repository contains instructions and reference templates, not a standalone application or a hosted website. It does not create actual Power BI `.pbix` reports or provide live Power BI data access.
+This repository contains skill instructions, reference templates and a hosted showcase. The examples are bounded illustrations, not a production site generator. The skill does not create actual Power BI `.pbix` reports or provide live Power BI data access.
 
 ## Contents
 
 | File | Purpose |
 |---|---|
-| [Examples.html](Examples.html) | Searchable guide to capabilities, trigger phrases, and example prompts |
+| [Homepage](https://adgoodma.github.io/interactive-web-designer/) | Rendered showcase overview |
+| [Examples guide](https://adgoodma.github.io/interactive-web-designer/Examples.html) | Searchable guide to capabilities, trigger phrases, prompts, and demos |
 | [SKILL.md](SKILL.md) | Skill metadata, triggers, design workflow, and guardrails |
 | [references/transitions.md](references/transitions.md) | Transition patterns, tooling, and reduced-motion guidance |
 | [references/react-bits.md](references/react-bits.md) | React Bits component catalogue and integration guidance |
@@ -20,11 +21,11 @@ This repository contains instructions and reference templates, not a standalone 
 
 Keep `SKILL.md` and the complete `references` folder together. The original internal skill-quality report is intentionally not distributed.
 
-Open the [interactive examples guide](https://adgoodma.github.io/interactive-web-designer/Examples.html) on GitHub Pages, or download or clone the repository and open `Examples.html` in a browser. GitHub's file viewer displays the HTML source rather than running the page.
+Open the [homepage](https://adgoodma.github.io/interactive-web-designer/) or [interactive examples guide](https://adgoodma.github.io/interactive-web-designer/Examples.html) on GitHub Pages, or download or clone the repository and open `index.html` in a browser. GitHub's file viewer displays HTML source rather than running the page.
 
 ## Download
 
-Once this repository has been created and its files committed, use **Code > Download ZIP**, then extract the archive. Alternatively:
+Use **Code > Download ZIP**, then extract the archive. Alternatively:
 
 ```shell
 git clone https://github.com/adgoodma/interactive-web-designer.git

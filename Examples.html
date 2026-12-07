@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical guide to the Interactive Web Designer skill's capabilities and trigger phrases.">
-  <title>Interactive Web Designer | Examples &amp; triggers</title>
+  <meta name="description" content="Explore all 14 Interactive Web Designer capabilities through working, accessible demos and copyable creative briefs.">
+  <title>Interactive Web Designer — Showcase gallery</title>
   <script>
     (() => {
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -68,231 +68,1059 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; }
-    a { color: var(--cp-link); }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
-    .wrap { max-width: 1180px; margin: auto; padding: 0 24px; }
-    .top { border-bottom: 1px solid var(--cp-border); background: var(--cp-bg-elevated); }
-    .top .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700; }
-    .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--cp-accent-fg); background: var(--cp-accent); font-size: .8rem; }
-    .top a { font-size: .85rem; text-decoration: none; }
-    .hero { padding: 72px 0 36px; max-width: 830px; }
-    .eyebrow, .kicker { color: var(--cp-accent); font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.04; letter-spacing: -.055em; margin: 14px 0 18px; }
-    .lead { color: var(--cp-text-muted); font-size: clamp(1.05rem, 2vw, 1.22rem); max-width: 720px; margin: 0; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .meta { border: 1px solid var(--cp-border); background: var(--cp-bg-elevated); border-radius: 999px; padding: 6px 12px; font-size: .79rem; font-weight: 600; }
-    .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 48px; }
-    .panel { border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); padding: 24px; }
-    .panel h2 { font-size: 1.15rem; margin: 0 0 8px; }
-    .panel p { color: var(--cp-text-muted); margin: 0; font-size: .94rem; }
-    .panel p + p { margin-top: 10px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
-    .section-heading h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; letter-spacing: -.035em; margin: 8px 0; }
-    .section-heading p { color: var(--cp-text-muted); margin: 0; }
-    .search { display: none; width: min(100%, 340px); }
-    .js .search { display: block; }
-    .search label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
-    input { width: 100%; padding: 11px 14px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); font: inherit; }
-    .status { min-height: 1.5em; color: var(--cp-text-muted); font-size: .85rem; margin: -4px 0 16px; }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-    .card { display: flex; flex-direction: column; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); padding: 24px; }
-    .card[hidden] { display: none; }
-    .card-top { display: flex; align-items: start; gap: 12px; }
-    .number { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: .8rem; font-weight: 700; }
-    h3 { font-size: 1.12rem; line-height: 1.25; margin: 2px 0 0; }
-    .summary { color: var(--cp-text-muted); font-size: .91rem; margin: 14px 0 18px; }
-    .label { font-size: .72rem; color: var(--cp-text-soft); font-weight: 750; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
-    .tags li { border-radius: 8px; border: 1px solid var(--cp-border); background: var(--cp-bg-elevated); padding: 4px 8px; font-size: .79rem; font-weight: 600; }
-    .note { font-size: .82rem; color: var(--cp-text-muted); margin: -8px 0 16px; }
-    .prompt { margin-top: auto; padding: 14px; border-radius: 10px; background: var(--cp-surface-soft); }
-    .prompt p { margin: 0; font-size: .88rem; }
-    .copy { display: none; border: 0; border-radius: 8px; background: var(--cp-accent); color: var(--cp-accent-fg); font: inherit; font-size: .78rem; font-weight: 700; padding: 8px 11px; margin-top: 12px; cursor: pointer; }
-    .js .copy { display: inline-block; }
-    .copy:hover { background: var(--cp-accent-hover); }
-    .extra { margin: 48px 0; }
-    .extra h2 { margin: 8px 0 12px; letter-spacing: -.025em; }
-    .extra .panel + .panel { margin-top: 14px; }
-    code { font-family: Consolas, "Courier New", Courier, monospace; font-size: .88em; }
-    footer { border-top: 1px solid var(--cp-border); padding: 24px 0 36px; color: var(--cp-text-muted); font-size: .83rem; }
-    @media (max-width: 720px) {
-      .hero { padding-top: 48px; }
-      .intro, .cards { grid-template-columns: 1fr; }
-      .section-heading { align-items: stretch; flex-direction: column; }
-      .search { width: 100%; }
-      .wrap { padding: 0 18px; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font: 16px/1.55 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    a { color: var(--cp-accent); }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
+    .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 4; border-bottom: 1px solid var(--cp-border); background: var(--cp-panel-strong); backdrop-filter: blur(12px); }
+    .topbar-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--cp-text); font-size: .9rem; font-weight: 750; text-decoration: none; }
+    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--cp-accent); color: var(--cp-accent-fg); font-size: .75rem; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: .86rem; }
+    .top-links a { color: var(--cp-text-muted); text-decoration: none; }
+    .top-links a:hover { color: var(--cp-text); text-decoration: underline; }
+    .hero { padding: clamp(44px, 8vw, 92px) 0 38px; max-width: 860px; }
+    .eyebrow, .kicker { color: var(--cp-accent); font-size: .74rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 12px 0 18px; max-width: 800px; font-size: clamp(2.5rem, 7vw, 5.3rem); line-height: 1.01; letter-spacing: -.06em; }
+    .lead { max-width: 740px; margin: 0; color: var(--cp-text-muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .meta { padding: 6px 11px; border: 1px solid var(--cp-border); border-radius: 999px; background: var(--cp-bg-elevated); font-size: .8rem; font-weight: 650; }
+    .intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin: 0 0 64px; }
+    .panel, .cap-card { border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+    .panel { padding: 22px; }
+    .panel h2 { margin: 0 0 8px; font-size: 1.12rem; }
+    .panel p { margin: 0; color: var(--cp-text-muted); font-size: .93rem; }
+    .panel p + p { margin-top: 10px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 18px; }
+    .section-head h2 { margin: 7px 0 5px; font-size: clamp(1.7rem, 4vw, 2.45rem); line-height: 1.1; letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--cp-text-muted); }
+    .search { width: min(100%, 340px); }
+    .search label { display: block; margin-bottom: 6px; font-size: .78rem; font-weight: 750; }
+    .search input { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); }
+    .result-status { min-height: 1.6em; margin: 0 0 14px; color: var(--cp-text-muted); font-size: .86rem; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .cap-card { display: flex; flex-direction: column; min-width: 0; padding: 22px; scroll-margin-top: 84px; }
+    .cap-card[hidden] { display: none; }
+    .cap-top { display: flex; align-items: start; gap: 12px; }
+    .num { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: .82rem; font-weight: 800; }
+    .cap-card h3 { margin: 3px 0 0; font-size: 1.12rem; line-height: 1.25; }
+    .summary { margin: 14px 0 16px; color: var(--cp-text-muted); font-size: .91rem; }
+    .label { margin: 0 0 8px; color: var(--cp-text-soft); font-size: .69rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .tags li { padding: 4px 8px; border: 1px solid var(--cp-border); border-radius: 8px; background: var(--cp-bg-elevated); font-size: .78rem; font-weight: 600; }
+    .tag-note { margin: 0 0 16px; color: var(--cp-text-muted); font-size: .82rem; }
+    .prompt-box { margin-top: auto; padding: 14px; border-radius: 11px; background: var(--cp-surface-soft); }
+    .prompt-box p { max-height: 9.5em; overflow: auto; margin: 0; font-size: .83rem; white-space: pre-wrap; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--cp-border-strong); border-radius: 9px; background: var(--cp-surface); color: var(--cp-text); font-size: .81rem; font-weight: 750; cursor: pointer; }
+    .button:hover { background: var(--cp-bg-elevated); }
+    .button.primary { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+    .button.primary:hover { background: var(--cp-accent-hover); }
+    .button.small { min-height: 34px; padding: 5px 9px; font-size: .77rem; }
+    .button[aria-pressed="true"], .button.selected { box-shadow: inset 0 0 0 2px var(--cp-accent); }
+    .notes { margin: 58px 0; }
+    .notes h2 { margin: 8px 0 14px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; }
+    .notes .panel + .panel { margin-top: 12px; }
+    .notes code { font-family: Consolas, "Courier New", Courier, monospace; font-size: .88em; }
+    .notes ul { margin: 10px 0 0; padding-left: 1.2rem; color: var(--cp-text-muted); }
+    .notes li + li { margin-top: 6px; }
+    footer { margin-top: 64px; border-top: 1px solid var(--cp-border); padding: 22px 0 34px; color: var(--cp-text-muted); font-size: .82rem; }
+
+    dialog { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: min(90vh, 900px); padding: 0; overflow: auto; border: 1px solid var(--cp-border-strong); border-radius: 16px; background: var(--cp-bg); color: var(--cp-text); box-shadow: var(--cp-shadow); }
+    dialog::backdrop { background: var(--cp-overlay); backdrop-filter: blur(4px); }
+    .dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 20px 22px; border-bottom: 1px solid var(--cp-border); background: var(--cp-panel-strong); backdrop-filter: blur(12px); }
+    .dialog-head h2 { margin: 3px 0 4px; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.2; letter-spacing: -.025em; }
+    .dialog-head p { margin: 0; color: var(--cp-text-muted); font-size: .88rem; }
+    .dialog-main { padding: 20px 22px 24px; }
+    .dialog-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); cursor: pointer; }
+    .demo-frame { min-height: 280px; overflow: hidden; border: 1px solid var(--cp-border); border-radius: 14px; background: var(--cp-surface); }
+    .demo-instructions { margin: 0 0 12px; color: var(--cp-text-muted); font-size: .88rem; }
+    .demo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .demo-status { min-height: 1.5em; margin: 10px 0 0; color: var(--cp-text-muted); font-size: .84rem; }
+    .demo-status[data-kind="success"] { color: var(--cp-success); }
+    .demo-status[data-kind="error"] { color: var(--cp-danger); }
+    .demo-status[data-kind="warning"] { color: var(--cp-warning); }
+    .demo-card { padding: 18px; border: 1px solid var(--cp-border); border-radius: 12px; background: var(--cp-surface); }
+    .demo-card h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .demo-card p { margin: 0; color: var(--cp-text-muted); font-size: .88rem; }
+    .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .demo-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--cp-border); border-radius: 999px; padding: 5px 9px; background: var(--cp-bg-elevated); font-size: .77rem; font-weight: 700; }
+    .demo-link { color: var(--cp-link); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .mini-site { overflow: hidden; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--cp-border); }
+    .mini-nav a { color: var(--cp-text); font-size: .82rem; text-decoration: none; }
+    .mini-nav strong { color: var(--cp-accent); }
+    .mini-hero { padding: clamp(24px, 5vw, 48px); background: radial-gradient(ellipse at 90% 15%, var(--cp-highlight), transparent 45%), var(--cp-surface); }
+    .mini-hero h3 { max-width: 620px; margin: 0 0 10px; font-size: clamp(1.75rem, 5vw, 3.2rem); line-height: 1.04; letter-spacing: -.05em; }
+    .mini-hero p { max-width: 590px; color: var(--cp-text-muted); }
+    .mini-section { padding: 22px; border-top: 1px solid var(--cp-border); }
+    .mini-section h4 { margin: 0 0 8px; }
+    .mini-section p { color: var(--cp-text-muted); font-size: .88rem; }
+    .story-scroll { height: min(54vh, 430px); min-height: 260px; overflow-y: auto; padding: 0 18px 18px; scroll-behavior: smooth; }
+    .story-progress { position: sticky; top: 0; z-index: 1; height: 5px; margin: 0 -18px 16px; background: var(--cp-surface-soft); }
+    .story-progress span { display: block; width: 0; height: 100%; background: var(--cp-accent); }
+    .story-sticky { position: sticky; top: 5px; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-panel-strong); backdrop-filter: blur(8px); }
+    .story-sticky span { color: var(--cp-text-muted); font-size: .8rem; }
+    .story-beat { display: grid; min-height: 200px; align-content: center; margin: 12px 0; padding: 20px; border-radius: 12px; background: var(--cp-surface-soft); }
+    .story-beat h3 { font-size: clamp(1.3rem, 4vw, 2rem); }
+    .shader-wrap { position: relative; min-height: 310px; display: grid; place-items: center; overflow: hidden; background: var(--cp-surface-soft); }
+    .shader-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .shader-copy { position: relative; z-index: 1; width: min(470px, calc(100% - 32px)); padding: 18px; border: 1px solid var(--cp-border); border-radius: 14px; background: var(--cp-panel-strong); text-align: center; }
+    .shader-fallback { display: none; position: absolute; inset: 0; place-items: center; padding: 20px; background: radial-gradient(circle at 30% 35%, var(--cp-highlight), transparent 40%), radial-gradient(circle at 70% 65%, var(--cp-accent-soft), transparent 38%), var(--cp-bg-elevated); text-align: center; }
+    .shader-wrap.no-webgl .shader-fallback { display: grid; }
+    .shader-wrap.no-webgl canvas { display: none; }
+    .rb-card { max-width: 600px; margin: 22px auto; text-align: center; }
+    .rb-mark { display: grid; width: 74px; height: 74px; place-items: center; margin: 0 auto 15px; border-radius: 22px; background: linear-gradient(140deg, var(--cp-accent), var(--cp-link)); color: var(--cp-accent-fg); font-size: 1.4rem; font-weight: 850; }
+    .rb-card.is-active .rb-mark { animation: rb-float 1.2s ease-in-out infinite alternate; }
+    @keyframes rb-float { to { transform: translateY(-8px) rotate(4deg); } }
+    .kinetic-line { display: flex; flex-wrap: wrap; justify-content: center; gap: .16em; padding: 35px 12px; font-size: clamp(1.8rem, 6vw, 3.8rem); font-weight: 850; letter-spacing: -.05em; }
+    .kinetic-line span { display: inline-block; opacity: .35; transform: translateY(14px); }
+    .kinetic-line.playing span { animation: reveal .44s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 55ms); }
+    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    .magnetic-stage { display: grid; min-height: 250px; place-items: center; overflow: hidden; background: radial-gradient(ellipse at center, var(--cp-accent-soft), transparent 60%); }
+    .magnetic-button { min-width: 150px; min-height: 54px; border: 1px solid var(--cp-accent); border-radius: 999px; background: var(--cp-accent); color: var(--cp-accent-fg); font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+    .magnetic-button:hover, .magnetic-button.is-touched { box-shadow: 0 12px 28px var(--cp-highlight); }
+    .distort-tile { width: min(300px, 80%); padding: 18px; border: 1px solid var(--cp-border); border-radius: 14px; background: linear-gradient(130deg, var(--cp-accent-soft), var(--cp-surface)); transition: transform .2s ease, filter .2s ease; }
+    .distort-tile:hover, .distort-tile:focus-within { transform: perspective(600px) rotateX(4deg) rotateY(-5deg); filter: saturate(1.35); }
+    .transition-stage { position: relative; display: grid; min-height: 290px; place-items: center; overflow: hidden; background: var(--cp-surface-soft); }
+    .transition-copy { position: relative; z-index: 1; max-width: 440px; padding: 22px; text-align: center; }
+    .transition-curtain { position: absolute; inset: 0; background: var(--cp-accent); transform: scaleY(0); transform-origin: bottom; }
+    .transition-stage.run .transition-curtain { animation: curtain .85s cubic-bezier(.2,.8,.2,1); }
+    .transition-stage.run .transition-copy { animation: crossfade .85s ease; }
+    .transition-stage[data-mode="iris"].run .transition-curtain { transform-origin: center; animation-name: iris; }
+    @keyframes curtain { 0% { transform: scaleY(0); } 45%, 60% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: top; } }
+    @keyframes iris { 0% { clip-path: circle(0 at 50% 50%); transform: scaleY(1); } 50% { clip-path: circle(75% at 50% 50%); } 100% { clip-path: circle(75% at 50% 50%); opacity: 0; } }
+    @keyframes crossfade { 0%, 45% { opacity: .15; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+    .play-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+    .play-lane { min-height: 140px; padding: 12px; border: 1px dashed var(--cp-border-strong); border-radius: 12px; }
+    .play-lane h3 { font-size: .9rem; }
+    .play-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); touch-action: none; cursor: grab; }
+    .play-card:active { cursor: grabbing; }
+    .play-lane.is-over { outline: 3px solid var(--cp-accent); outline-offset: -3px; background: var(--cp-accent-soft); }
+    .milestone { padding: 14px; border: 1px solid var(--cp-accent); border-radius: 12px; background: var(--cp-accent-soft); color: var(--cp-text); }
+    .milestone:not([hidden]) { animation: reveal .4s ease both; }
+    .token-layout { display: grid; grid-template-columns: minmax(180px, .75fr) 1.25fr; gap: 14px; padding: 16px; }
+    .token-controls { display: grid; align-content: start; gap: 12px; }
+    .token-controls label { display: grid; gap: 5px; font-size: .83rem; font-weight: 700; }
+    .token-controls input { width: 100%; min-height: 40px; }
+    .token-preview { --demo-accent: var(--cp-accent); padding: clamp(16px, 4vw, 30px); border: 1px solid var(--cp-border); border-radius: 14px; background: var(--cp-bg-elevated); }
+    .token-preview .token-action { padding: 9px 12px; border: 0; border-radius: 9px; background: var(--demo-accent); color: var(--cp-accent-fg); font-weight: 750; }
+    .redesign-preview { display: grid; grid-template-columns: minmax(150px, .7fr) 1.3fr; min-height: 310px; }
+    .redesign-before { padding: 18px; background: var(--cp-surface-soft); }
+    .redesign-before.is-before { background: repeating-linear-gradient(135deg, var(--cp-surface-soft) 0 12px, var(--cp-bg-elevated) 12px 24px); }
+    .redesign-after { display: grid; align-content: center; padding: clamp(18px, 5vw, 42px); background: radial-gradient(ellipse at 90% 10%, var(--cp-highlight), transparent 45%), var(--cp-surface); }
+    .redesign-after h3 { font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.05; letter-spacing: -.04em; }
+    .audit-preview { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12px; padding: 16px; }
+    .audit-preview.is-improved { grid-template-columns: .55fr 1.45fr; }
+    .audit-step { padding: 15px; border-radius: 12px; background: var(--cp-surface-soft); }
+    .audit-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .audit-cards .demo-card { transition: transform .2s ease, border-color .2s ease; }
+    .audit-cards .demo-card.is-highlighted { transform: translateY(-3px); border-color: var(--cp-accent); }
+    .glass-demo { min-height: 320px; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 20% 25%, var(--cp-accent), transparent 45%), radial-gradient(circle at 85% 70%, var(--cp-link), transparent 44%), var(--cp-bg-elevated); transition: background .2s ease; }
+    .glass-demo.light { background: radial-gradient(circle at 20% 25%, var(--cp-warning), transparent 45%), radial-gradient(circle at 85% 70%, var(--cp-success), transparent 44%), var(--cp-bg-elevated); }
+    .glass-sheet { width: min(520px, 100%); padding: 24px; border: 1px solid var(--cp-sheen); border-radius: 18px; background: var(--cp-panel); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); box-shadow: var(--cp-shadow); }
+    .glass-demo.solid .glass-sheet { background: var(--cp-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .glass-demo .glass-shine { background: radial-gradient(circle at var(--shine-x,50%) var(--shine-y,0%), var(--cp-sheen), transparent 45%); }
+    .glass-shell { --nav-width: 220px; display: grid; grid-template-columns: var(--nav-width) 1fr; min-height: 340px; transition: grid-template-columns .3s ease; background: repeating-radial-gradient(ellipse at 80% 30%, var(--cp-highlight) 0 12px, var(--cp-bg-elevated) 24px 40px); }
+    .glass-shell.collapsed { --nav-width: 64px; }
+    .glass-nav { padding: 14px 10px; background: var(--cp-panel); backdrop-filter: blur(18px); border-right: 1px solid var(--cp-border); }
+    .glass-nav h3 { overflow: hidden; white-space: nowrap; }
+    .glass-nav button { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 10px; margin: 4px 0; padding: 7px 10px; border: 1px solid transparent; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
+    .glass-nav button[aria-current="page"] { border-color: var(--cp-border); background: var(--cp-accent-soft); color: var(--cp-accent); font-weight: 750; }
+    .glass-nav .nav-text { overflow: hidden; white-space: nowrap; }
+    .glass-shell.collapsed .nav-text { display: none; }
+    .glass-shell.collapsed [data-nav-search] { display: none; }
+    .glass-shell.collapsed .glass-nav button { justify-content: center; }
+    .glass-content { padding: 18px; }
+    .report-demo { padding: 16px; }
+    .report-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px; }
+    .sample-label { display: inline-flex; padding: 3px 8px; border: 1px solid var(--cp-warning); border-radius: 999px; color: var(--cp-warning); font-size: .71rem; font-weight: 800; }
+    .report-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .report-controls label { display: grid; gap: 3px; color: var(--cp-text-muted); font-size: .73rem; }
+    .report-controls select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--cp-border); border-radius: 8px; background: var(--cp-surface); color: var(--cp-text); }
+    .report-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .report-kpi { padding: 11px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); }
+    .report-kpi span { display: block; color: var(--cp-text-muted); font-size: .73rem; }
+    .report-kpi strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .report-visual { margin-top: 10px; padding: 12px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); }
+    .report-bars { display: flex; min-height: 145px; align-items: end; gap: 8px; padding: 8px; }
+    .report-bar { display: grid; flex: 1; justify-items: center; gap: 4px; min-width: 0; border: 0; background: transparent; cursor: pointer; }
+    .report-bar i { display: block; width: 100%; max-width: 56px; min-height: 10px; border-radius: 6px 6px 2px 2px; background: var(--cp-accent); transition: height .2s ease, opacity .2s ease; }
+    .report-bar span { font-size: .7rem; }
+    .report-demo.has-selection [data-report-cat]:not(.is-selected) { opacity: .28; }
+    .report-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+    .report-table th, .report-table td { padding: 7px; border-bottom: 1px solid var(--cp-border); text-align: left; }
+    .report-table th { color: var(--cp-text-muted); }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 1200px); }
+      .topbar-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 10px 0; }
+      .top-links { gap: 13px; }
+      .intro-grid, .cards { grid-template-columns: 1fr; }
+      .section-head { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .token-layout, .redesign-preview, .audit-preview { grid-template-columns: 1fr; }
+      .glass-shell { --nav-width: 56px; }
+      .glass-shell:not(.collapsed) { --nav-width: 150px; }
+      .glass-nav { padding-inline: 5px; }
+      .glass-nav button { gap: 5px; padding-inline: 6px; font-size: .78rem; }
+      .report-kpis { grid-template-columns: 1fr; }
+      .play-board { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .rb-card.is-active .rb-mark { animation: none; }
+      .kinetic-line.playing span { opacity: 1; transform: none; animation: none; }
+      .transition-curtain { display: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-sheet, .glass-nav, .story-sticky, .dialog-head, .topbar { background: var(--cp-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">IW</span> Interactive Web Designer</div>
-      <a href="https://github.com/adgoodma/interactive-web-designer/blob/main/SKILL.md">Read the skill &rarr;</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">IW</span> Interactive Web Designer</a>
+      <nav class="top-links" aria-label="Page sections">
+        <a href="index.html">Home</a><a href="#gallery">Gallery</a><a href="#how-to-use">Prompt guide</a><a href="#suggested-patterns">Suggested patterns</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="top">
     <section class="hero">
-      <div class="eyebrow">The practical prompt guide</div>
+      <div class="eyebrow">14 capabilities · 14 working demos</div>
       <h1>Make the web<br>feel more alive.</h1>
-      <p class="lead">From liquid glass to cinematic scroll, find the words to ask for the interaction you have in mind.</p>
-      <div class="hero-meta"><span class="meta">14 core capabilities</span><span class="meta">Exact skill phrases</span><span class="meta">Ready-to-use examples</span></div>
+      <p class="lead">Try each interaction, inspect the exact skill trigger phrases, then copy a creative brief shaped for a real audience, use case and quality bar.</p>
+      <div class="hero-meta"><span class="meta">14 core capabilities</span><span class="meta">Exact menu phrases, not paraphrases</span><span class="meta">Self-contained · no third-party assets</span></div>
     </section>
-    <section class="intro" aria-label="How to use this guide">
+    <section class="intro-grid" id="how-to-use" aria-label="Using the showcase">
       <div class="panel">
         <h2>Start with the feeling. Add a trigger.</h2>
-        <p>Install the skill in a compatible host, then mention a capability and its trigger phrase in your request. Add your audience, content, colour palette and tone. The skill normally asks you to confirm your direction before building.</p>
+        <p>These demos are compact, local examples—not production deliverables. Each brief includes an audience, placeholders, art direction, interaction, states, accessibility requirements, a reduced-motion path, performance limits and measurable acceptance criteria.</p>
       </div>
       <div class="panel">
-        <h2>What counts as a trigger?</h2>
-        <p>Chips below reproduce phrases from the skill's capability menu. They are natural-language cues, not slash commands or guarantees: actual skill discovery depends on the host. Examples are suggested prompts, not exact trigger definitions.</p>
+        <h2>Trigger phrases are copied from the skill menu.</h2>
+        <p>Natural-language cues help a compatible host discover the skill; they are not slash commands or guarantees. “Suggested wording” is explicitly marked wherever a behaviour appears in references but is not a dedicated menu trigger.</p>
       </div>
     </section>
-    <section aria-labelledby="capabilities">
-      <div class="section-heading">
-        <div><div class="kicker">Choose your direction</div><h2 id="capabilities">Explore the capabilities</h2><p>Search by effect, capability or phrase. Combine as many as your brief needs.</p></div>
-        <div class="search"><label for="search">Search the guide</label><input id="search" type="search" placeholder="Try liquid, scroll or glass"></div>
+    <section id="gallery" aria-labelledby="gallery-title"><span id="capabilities"></span>
+      <div class="section-head">
+        <div><div class="kicker">Choose a capability</div><h2 id="gallery-title">Explore the gallery</h2><p>Search exact trigger phrases or effects. Open a demo to interact; copy a detailed, distinct prompt.</p></div>
+        <div class="search"><label for="search">Search capabilities and exact triggers</label><input id="search" type="search" placeholder="Try “make it liquid” or “split-text reveal”" autocomplete="off"></div>
       </div>
-      <p class="status" id="results" role="status" aria-live="polite"></p>
-      <div class="cards" id="cards">
-        <article class="card">
-          <div class="card-top"><span class="number">01</span><h3>One-shot full site</h3></div>
-          <p class="summary">Build a complete landing page or site from one creative brief.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>one-shot a site</li><li>build me a landing page</li><li>design an interactive website</li></ul>
-          <div class="prompt"><p>Design an interactive website for a sustainable travel brand. Use warm colours, an editorial tone and a clear booking call to action.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">02</span><h3>Immersive scroll storytelling</h3></div>
-          <p class="summary">Tell a story as the reader scrolls, with pinned scenes, parallax or media linked to scroll.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>scrollytelling</li><li>add scroll animations</li><li>pinned/parallax sections</li></ul>
-          <div class="prompt"><p>Add scroll animations to a product story, using pinned sections and subtle parallax to reveal each chapter.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">03</span><h3>WebGL, 3D &amp; shader hero</h3></div>
-          <p class="summary">Create an immersive hero or generative background with depth, particles or shaders.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>WebGL hero</li><li>3D background</li><li>shader / generative background</li></ul>
-          <div class="prompt"><p>Create a WebGL hero for a technology launch, with a calm 3D background and a static reduced-motion alternative.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">04</span><h3>React Bits components &amp; backgrounds</h3></div>
-          <p class="summary">Use the React Bits catalogue as a source of animated text, menus, cards and backgrounds.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>add animated components/backgrounds</li><li>add a text animation</li><li>aurora / particles / silk background</li></ul>
-          <p class="note">You can also name a React Bits component. React components and vanilla HTML use different integration approaches.</p>
-          <div class="prompt"><p>Add a text animation and an aurora background to a minimalist creative portfolio.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">05</span><h3>Kinetic &amp; variable typography</h3></div>
-          <p class="summary">Give headlines movement through split text, variable type and intentional reveals.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>kinetic type</li><li>animated headline</li><li>split-text reveal</li></ul>
-          <div class="prompt"><p>Use kinetic type and a split-text reveal for the headline of an editorial landing page.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">06</span><h3>Custom cursor &amp; magnetic UI</h3></div>
-          <p class="summary">Add pointer-following details, magnetic buttons or hover image effects.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>custom cursor</li><li>magnetic buttons</li><li>hover image distortion</li></ul>
-          <div class="prompt"><p>Add magnetic buttons and a subtle custom cursor to a design portfolio, with a touch-friendly fallback.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">07</span><h3>Page &amp; section transitions</h3></div>
-          <p class="summary">Connect views and sections with wipes, curtains, morphs and other choreographed transitions.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>add page transitions</li><li>replicate this transition</li><li>curtain / wipe / morph transition</li></ul>
-          <div class="prompt"><p>Add page transitions with a restrained curtain reveal between portfolio sections.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">08</span><h3>Delight layer &amp; design spells</h3></div>
-          <p class="summary">Add small moments of character: feedback, celebrations, easter eggs and playful states.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>add micro-interactions</li><li>confetti / celebration</li><li>easter egg</li><li>playful 404 / empty state</li></ul>
-          <div class="prompt"><p>Add micro-interactions and a playful 404 / empty state to a friendly community website.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">09</span><h3>Design system first</h3></div>
-          <p class="summary">Establish typography, spacing, colour tokens and motion language before building.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>set up a design system</li><li>define tokens / type scale</li></ul>
-          <div class="prompt"><p>Set up a design system for a calm productivity app. Define tokens / type scale and a restrained motion language.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">10</span><h3>Redesign or upgrade</h3></div>
-          <p class="summary">Improve an existing website from a URL, screenshot or description while keeping the result original.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>redesign this</li><li>make this better</li><li>upgrade the motion</li></ul>
-          <div class="prompt"><p>Redesign this using my screenshot as a reference. Improve hierarchy and upgrade the motion without copying proprietary assets.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">11</span><h3>Delight audit</h3></div>
-          <p class="summary">Review an existing experience and recommend specific, prioritised moments of delight.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>run a delight audit</li><li>what delight could I add</li></ul>
-          <div class="prompt"><p>Run a delight audit on this onboarding flow and suggest three subtle, accessible improvements.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">12</span><h3>Liquid mode &amp; glassmorphism</h3></div>
-          <p class="summary">Create translucent surfaces with a liquid-glass look or a lighter, static glassmorphism treatment.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>Liquid</li><li>make it liquid</li><li>liquid glass</li><li>Liquid dashboard</li><li>glassmorphism</li></ul>
-          <p class="note">The skill specifies a case-insensitive trigger for the word “Liquid” anywhere in the request, or an explicit glassmorphism request. Confirm the full Liquid Glass, lighter glassmorphism or mixed tier.</p>
-          <div class="prompt"><p>Make it liquid: design a Liquid Glass dashboard with a dark palette, readable cards and restrained motion.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">13</span><h3>Glass navigation system</h3></div>
-          <p class="summary">Create a frosted sidebar with grouped navigation, badges, search and a collapsible icon rail.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>glass sidebar</li><li>glass navigation</li><li>glass nav</li><li>frosted sidebar</li><li>SideBar UI</li></ul>
-          <div class="prompt"><p>Build a glass sidebar with a purple accent, search, badges and a collapse-to-icons control.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">14</span><h3>Visual PowerBi Report</h3></div>
-          <p class="summary">Design an interactive HTML report with a nav rail, slicers, KPI cards and linked visuals.</p>
-          <p class="label">Exact menu phrases</p><ul class="tags"><li>Visual PowerBi Report</li><li>Power BI style report</li><li>Power BI style dashboard</li></ul>
-          <p class="note">This produces an HTML report, not a live Power BI report or a <code>.pbix</code> file. Sample data must be labelled.</p>
-          <div class="prompt"><p>Create a Visual PowerBi Report for a sales review, with slicers and clearly labelled sample data.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="number">+</span><h3>Drag and drop &amp; playable elements</h3></div>
-          <p class="summary">Ask for draggable, collidable or springy elements, which are mentioned in the skill's reference library.</p>
-          <p class="label">Suggested wording, not a dedicated trigger</p><ul class="tags"><li>drag and drop</li><li>draggable elements</li><li>physics and playable</li></ul>
-          <p class="note">“Drag and drop” is not listed as a dedicated trigger phrase. Describe the behaviour you need and pair it with a relevant core capability.</p>
-          <div class="prompt"><p>Design an interactive website with a draggable card that people can drag and drop into a target area. Include a keyboard-accessible alternative.</p><button class="copy" type="button">Copy example prompt</button></div>
-        </article>
-      </div>
+      <p class="result-status" id="results" role="status" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
     </section>
-    <section class="extra" aria-labelledby="more">
-      <div class="kicker">Go further</div><h2 id="more">Other useful ways to ask</h2>
+    <section class="notes" id="suggested-patterns" aria-labelledby="patterns-title"><span id="more"></span>
+      <div class="kicker">Reference behaviors</div><h2 id="patterns-title">Useful patterns that are not separate menu triggers</h2>
       <div class="panel">
-        <h2>Combine capabilities for a stronger brief</h2>
-        <p><strong>Suggested prompt:</strong> “Design an interactive website with a Liquid dashboard, glass sidebar and add micro-interactions. Use a dark blue palette and a premium, calm tone.”</p>
-        <p>Capabilities depend on the host's available tools. The skill references companion skills for delivery that are not bundled here; see <a href="https://github.com/adgoodma/interactive-web-designer#host-requirements-and-portability">installation and host requirements</a>.</p>
+        <h3>Drag and drop / playable elements</h3>
+        <p>Drag and drop is a behavior in the skill's reference library, not one of its 14 dedicated menu phrases. The delight-layer demo includes a tiny pointer-drag exercise and an equivalent keyboard/tap route so the interaction can be tried without a mouse.</p>
+      </div>
+      <div class="panel">
+        <h3>Inspiration, not imported components</h3>
+        <p>The React Bits-inspired demo independently implements a tiny, original hover-and-carousel interaction. It does not import, reproduce or claim to be an upstream React Bits component. The WebGL example is an original shader sketch; a browser without WebGL receives a visible CSS fallback.</p>
+      </div>
+      <div class="panel">
+        <h3>More techniques within the menu</h3>
+        <p>Scroll storytelling also covers pinned scenes, horizontal panels, parallax and video scrubbing. WebGL covers shaders, particles and generative backgrounds. Transitions include page, section, image, text and UI reveals. Delight includes seasonal moments, loading and success states, optional sound and live-activity-style status pills. These are techniques within the capabilities above, not additional exact menu triggers; the bounded examples illustrate representative interactions rather than every possible effect.</p>
+      </div>
+      <div class="panel">
+        <h3>Copying and privacy</h3>
+        <p>All examples use invented, non-commercial sample copy and synthetic report numbers. No tracking, remote fonts, third-party imagery, network requests or personal/customer content is included. If clipboard access is unavailable, the full prompt is selected for manual copying and a clear instruction is shown.</p>
       </div>
     </section>
   </main>
-  <footer><div class="wrap">Interactive Web Designer &middot; <a href="https://github.com/adgoodma/interactive-web-designer/blob/main/SKILL.md">Skill instructions</a> &middot; <a href="https://github.com/adgoodma/interactive-web-designer#host-requirements-and-portability">Installation &amp; limitations</a></div></footer>
+  <footer><div class="wrap">Interactive Web Designer showcase · <a href="#top">Back to top</a></div></footer>
+
+  <dialog id="demo-dialog" aria-labelledby="dialog-title">
+    <header class="dialog-head">
+      <div><div class="kicker" id="dialog-kicker"></div><h2 id="dialog-title"></h2><p id="dialog-description"></p></div>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close demo">Close</button>
+    </header>
+    <div class="dialog-main">
+      <div class="demo-toolbar" id="demo-toolbar"></div>
+      <p class="demo-instructions" id="demo-instructions"></p>
+      <div class="demo-frame" id="demo-content"></div>
+      <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <script>
     (() => {
-      const search = document.getElementById("search");
-      const cards = Array.from(document.querySelectorAll(".card"));
-      const status = document.getElementById("results");
-      const update = () => {
-        const query = search.value.trim().toLocaleLowerCase();
-        let visible = 0;
-        cards.forEach((card) => {
-          const matches = card.textContent.toLocaleLowerCase().includes(query);
-          card.hidden = !matches;
-          if (matches) visible += 1;
-        });
-        status.textContent = query ? `${visible} of ${cards.length} examples match.` : "";
+      "use strict";
+      const shared = "First present the capability choices and confirm the proposed capabilities, colour and tone before building; if I explicitly delegate those choices, state your selection and proceed. Treat all bracketed text as placeholders until supplied: replace [Brand], [Audience], [Offer], [Content], [Palette] and [CTA] with approved material; do not invent customer claims, statistics, logos or testimonials. Build one responsive, self-contained page for the stated audience and practical use case. State the visual direction and tone explicitly, with a restrained palette and readable type. Include hover, keyboard focus, active, loading, empty, error and success states where relevant; use semantic landmarks, visible focus, keyboard-operable controls and WCAG AA text contrast. Respect prefers-reduced-motion with a static or brief-fade alternative. Avoid third-party assets, trackers and unnecessary dependencies; lazy-load expensive effects and keep non-essential animation off the critical path. Acceptance: no horizontal overflow at 390px, 768px and 1440px; all key actions work by keyboard and touch; no console errors; initial meaningful content appears without waiting on animation.";
+      const capabilities = [
+        {
+          id:"01", key:"one-shot", title:"One-shot full site",
+          summary:"Compose a complete, multi-section landing experience from one tightly directed creative brief.",
+          triggers:["one-shot a site","build me a landing page","design an interactive website"],
+          direction:"Audience: first-time visitors comparing small-group nature stays. Use case: decide whether to explore a trip. Direction: warm editorial, mineral green and paper neutrals; confident, unhurried tone.",
+          brief:"Create an original one-page launch site for [Brand], a small-group nature-stay guide. Give the visitor an editorial hero, a concise three-stop itinerary, a practical “what to expect” section, one featured trip and a clear [CTA] that scrolls to the enquiry form. Use authentic placeholders rather than invented availability, testimonials or prices. Make the form validate required fields and show inline error and success states without sending data. Keep navigation, section anchors and the primary action usable on touch and keyboard. " + shared,
+          demoTitle:"A miniature composed site",
+          demoDescription:"A responsive, multi-section sample with working anchors, a CTA and local-only form feedback.",
+          instructions:"Try the section links, “Explore the route” anchor and enquiry form. Submitting is local and never sends information."
+        },
+        {
+          id:"02", key:"scroll", title:"Immersive scroll storytelling",
+          summary:"Let a story unfold through scroll-linked chapters, a pinned progress marker and restrained reveals.",
+          triggers:["scrollytelling","add scroll animations","pinned/parallax sections"],
+          direction:"Audience: visitors learning how a community garden grows. Use case: understand a seasonal process, not just read a feature list. Direction: calm botanical editorial, warm earth and leaf accents.",
+          brief:"Design a one-page scrollytelling story for [Audience] about [Seasonal process] at [Project]. Use four short chapters—prepare, plant, tend, harvest—with a sticky chapter label and a progress indicator tied to scroll position. Keep the text readable and every section reachable with normal scrolling; do not lock or hijack the wheel. Use gentle opacity/transform reveals only as enhancement. Add a visible start and end state plus a no-motion static layout. " + shared,
+          demoTitle:"Scroll-linked story chapters",
+          demoDescription:"A bounded internal scroll area updates the chapter marker and progress bar without taking over page scrolling.",
+          instructions:"Scroll inside the story frame or use its scrollbar. Progress and the chapter label follow the frame's position."
+        },
+        {
+          id:"03", key:"webgl", title:"WebGL / 3D / shader hero",
+          summary:"Add one original shader-led hero moment, with a visible fallback for unsupported browsers.",
+          triggers:["WebGL hero","3D background","shader / generative background"],
+          direction:"Audience: a product team previewing a new climate sensor. Use case: communicate changing environmental signals. Direction: dark, atmospheric and precise, with warm rose light; restrained technical tone.",
+          brief:"Create a single WebGL shader hero for [Product], a fictional climate sensor, using an original slowly shifting field to suggest environmental signals. Place [Headline] and [CTA] in a high-contrast, static panel above the canvas. Provide an explicit, attractive CSS fallback when WebGL context creation or shader compilation fails; label the capability accurately and keep the message available. Cap rendering to the hero, pause it when the demo is hidden, handle resize and context loss, and show a static frame under reduced motion. " + shared,
+          demoTitle:"Original live WebGL shader",
+          demoDescription:"A small fragment shader runs only while this dialog is open; WebGL failure switches to an explicit CSS fallback.",
+          instructions:"Pause or resume the field when motion is allowed. If WebGL is unavailable, the fallback is labelled in the preview."
+        },
+        {
+          id:"04", key:"react-bits", title:"React Bits components & backgrounds",
+          summary:"Use the library as a reference vocabulary, then choose a framework-aware install or an original vanilla port.",
+          triggers:["add animated components/backgrounds","add a text animation","aurora / particles / silk background","name any React Bits component"],
+          direction:"Audience: independent illustrators presenting selected work. Use case: browse a short portfolio without losing context. Direction: bright, gallery-like and playful, but calm enough to read.",
+          brief:"For [Audience]'s portfolio, name one fitting React Bits reference component from [Component choice] and specify its JS/TS and CSS/Tailwind variant if the target is React. If the deliverable is a single HTML file, implement an original vanilla technique with similar interaction intent instead of importing JSX or copying upstream code. Build a compact featured-work carousel with a text label, previous/next buttons, visible active state and a reduced-motion version. Describe dependencies only if the chosen target needs them. " + shared,
+          demoTitle:"Independent component-inspired interaction",
+          demoDescription:"An original vanilla mini-carousel with selectable panels and a hover response; not an imported or upstream React Bits component.",
+          instructions:"Move between the three panels with the buttons or arrow keys. Hover or focus the tile to preview its small motion."
+        },
+        {
+          id:"05", key:"kinetic-type", title:"Kinetic & variable typography",
+          summary:"Give a headline a meaningful reveal or weight shift, while keeping the message complete and readable.",
+          triggers:["kinetic type","animated headline","split-text reveal"],
+          direction:"Audience: readers arriving at a contemporary arts journal. Use case: surface the issue's central idea. Direction: typographic, warm-paper editorial with one decisive accent; thoughtful tone.",
+          brief:"Set the headline “[Headline]” for [Publication] in an editorial hero aimed at [Audience]. Use a split-text reveal with a clear play/replay control rather than an auto-loop; preserve the complete phrase for screen readers and keep the initial static version readable. Add a short deck, issue label and one [CTA]. Use a considered type scale and fluid wrapping so the line never clips. Show paused and playing states, with a reduced-motion instant reveal. " + shared,
+          demoTitle:"Replayable split-text reveal",
+          demoDescription:"An original character-by-character entrance that can be replayed and becomes static under reduced motion.",
+          instructions:"Activate “Play headline” to replay the reveal. The full phrase stays present in the accessibility tree."
+        },
+        {
+          id:"06", key:"magnetic", title:"Custom cursor & magnetic UI",
+          summary:"Add a subtle pointer-follow interaction without making pointer movement essential to navigation.",
+          triggers:["custom cursor","magnetic buttons","hover image distortion"],
+          direction:"Audience: digital illustrators looking for commissioned work. Use case: discover selected projects and open a contact route. Direction: tactile, minimal and expressive; warm neutrals with a rose accent.",
+          brief:"Upgrade the hero for [Illustrator] aimed at [Commission audience]. Add one small magnetic [CTA] and a hover-only image-tile distortion cue to indicate a portfolio preview—not a custom cursor that replaces the system pointer. Restrict pointer-follow to fine pointers, clamp its movement, and ensure the button works on tap, keyboard and touch. Provide hover, focus, pressed and unavailable-motion states; turn the effect off when reduced motion is requested. " + shared,
+          demoTitle:"Magnetic button and hover tile",
+          demoDescription:"Pointer proximity nudges one CTA on fine pointers; a separate tile demonstrates a gentle CSS hover tilt.",
+          instructions:"Move a mouse near the CTA or focus it with Tab. On touch, tap the CTA to toggle a static emphasis."
+        },
+        {
+          id:"07", key:"transitions", title:"Page & section transitions",
+          summary:"Choose a transition family and choreograph the entrance, exit, trigger and reduced-motion behavior.",
+          triggers:["add page transitions","replicate this transition","curtain / wipe / morph transition"],
+          direction:"Audience: visitors moving through a small architecture portfolio. Use case: understand continuity between project chapters. Direction: crisp, gallery-like and architectural; quiet confidence rather than spectacle.",
+          brief:"For [Portfolio] and [Audience], implement a [Transition family] between the selected project sections, triggered by an explicit next/previous action. Specify which panel leaves and enters, its direction, duration, easing and overlap; preserve the destination heading and focus order when the transition completes. Include a plain instant swap or brief fade under reduced motion. Keep navigation reversible and never block scrolling or keyboard input behind an overlay. " + shared,
+          demoTitle:"Transition family switcher",
+          demoDescription:"Preview a curtain reveal, circular iris or quick crossfade between two original project cards.",
+          instructions:"Select a transition family, then activate “Change project.” Reduced-motion settings switch to an instant state change."
+        },
+        {
+          id:"08", key:"delight", title:"Delight layer — design spells",
+          summary:"Make a meaningful moment warmer with optional feedback, a playful state or a tiny playable interaction.",
+          triggers:["add micro-interactions","confetti / celebration","easter egg","playful 404 / empty state"],
+          direction:"Audience: volunteers recording small neighbourhood cleanups. Use case: acknowledge a milestone and make an empty task list feel welcoming. Direction: friendly, grounded and community-minded; no gamification pressure.",
+          brief:"Add one optional, dismissible design spell to [Product] for [Audience]: a small celebration when [Milestone] is completed, plus a friendly empty state for the next action. Do not use streak pressure, sound by default, deceptive urgency or an unthrottled easter egg. Make the success state announced to assistive technology and provide a clear reset/undo path. Respect reduced motion and keep the primary task usable without the effect. " + shared,
+          demoTitle:"Optional celebration and playable card",
+          demoDescription:"Celebrate a local milestone or move a sample card into a lane by drag, keyboard controls or a tap-to-move action.",
+          instructions:"The drag example is a reference behavior, not a dedicated menu trigger. Use “Move to completed” or the arrow controls for an equivalent keyboard/tap path."
+        },
+        {
+          id:"09", key:"design-system", title:"Design system first",
+          summary:"Set typography, spacing, colour tokens and motion rules before building product sections.",
+          triggers:["set up a design system","define tokens / type scale"],
+          direction:"Audience: a small team building a calm focus timer. Use case: agree on reusable UI rules before adding features. Direction: clear and low-stimulation, warm neutral base and one rose accent.",
+          brief:"Define a compact design system for [Product], a focus timer for [Audience], before composing screens. Establish editable colour, type, spacing, radius and motion tokens; include semantic success/warning/error roles and a type scale that works at mobile widths. Show a live sample card with a primary action, status and body copy. Include light/dark contrast checks, focus treatment and reduced-motion rules. Document which values are core tokens and which are component-specific overrides. " + shared,
+          demoTitle:"Editable design tokens",
+          demoDescription:"Adjust an accent token, base spacing and type scale; the adjacent sample UI updates immediately.",
+          instructions:"Use the colour picker, spacing slider and type slider. Reset restores the sample token set."
+        },
+        {
+          id:"10", key:"redesign", title:"Redesign / upgrade",
+          summary:"Improve an existing interface while retaining its useful information and making the result original.",
+          triggers:["redesign this","make this better","upgrade the motion"],
+          direction:"Audience: first-time users of a fictional appointment-booking service. Use case: locate the next action and trust the confirmation. Direction: calm, service-oriented and accessible; no imitation of another brand.",
+          brief:"Redesign the supplied [URL, screenshot or description] for [Audience] using only its observable hierarchy and content needs—not proprietary assets or a competitor's exact layout. Preserve [Required content], improve contrast and action priority, and propose a calmer composition with a clear [CTA]. Add an original before/after explanation, then demonstrate the key improvement in a responsive first screen. State what is retained, changed and still needs real content. Include focus, validation, empty and confirmation states. " + shared,
+          demoTitle:"Original before / after comparison",
+          demoDescription:"Toggle an intentionally weak sample booking panel against a clearer, more focused redesign.",
+          instructions:"Use the comparison toggle. The sample is invented solely to demonstrate hierarchy changes."
+        },
+        {
+          id:"11", key:"delight-audit", title:"Delight audit",
+          summary:"Select practical recommendations that visibly improve a sample interface instead of returning a static checklist.",
+          triggers:["run a delight audit","what delight could I add"],
+          direction:"Audience: people creating their first community event. Use case: reduce uncertainty through setup and completion. Direction: reassuring, inclusive and practical; no coercive nudges.",
+          brief:"Run a delight audit on [Product / flow] for [Audience], scoped to [Key journey]. Return three ranked, optional recommendations, each tied to a specific moment, user benefit, interaction cost and reduced-motion/accessibility treatment. Implement the selected recommendations in a compact before/after prototype so the interface—not just a report—changes. Flag any recommendation that could distract from the task or imply an unsupported claim. " + shared,
+          demoTitle:"Selectable, applied audit recommendations",
+          demoDescription:"Choose one or more measured improvements and see them change the sample onboarding interface.",
+          instructions:"Select recommendation chips. Each choice changes the preview; clear all selections to see the baseline."
+        },
+        {
+          id:"12", key:"liquid", title:"Liquid mode — glassmorphism",
+          summary:"Compare full liquid-glass-style reactivity with a lighter, static glassmorphism tier.",
+          triggers:["Liquid","make it liquid","liquid glass","Liquid dashboard","glassmorphism"],
+          direction:"Audience: a home cook checking a fictional weekly meal plan. Use case: scan a few tasks over a textured background. Direction: bright, softly iridescent and readable; calm, practical tone. Default recommendation: mixed tier, one expressive surface and lighter content tiles.",
+          brief:"Make a [Page / dashboard / component] for [Audience] in Liquid mode. Explicitly choose Liquid Glass, lighter glassmorphism or a mixed tier, and explain the choice against content density and device performance. Use a textured, original background; make glass readable with an opaque/scrim fallback, pointer specular only where appropriate, and no more than three stacked blur layers. Provide a reduced-transparency solid mode and a reduced-motion static version; do not use Apple-owned icons, fonts or wallpaper. " + shared,
+          demoTitle:"Glass tiers and solid fallback",
+          demoDescription:"A textured local backdrop sits behind a glass panel; compare its motion, palette and transparency fallback.",
+          instructions:"Change the backdrop, turn off transparency or reduce motion. This demo uses CSS blur and specular light, not a refraction shader."
+        },
+        {
+          id:"13", key:"glass-nav", title:"Glass navigation system",
+          summary:"Explore a grouped frosted sidebar with search, an active item and a working collapse-to-rail state.",
+          triggers:["glass sidebar","glass navigation","glass nav","frosted sidebar","SideBar UI"],
+          direction:"Audience: coordinators switching between a few fictional project spaces. Use case: locate a section quickly on desktop or mobile. Direction: translucent but legible, textured backdrop and configurable accent; tidy, confident tone.",
+          brief:"Build a floating glass sidebar for [App] serving [Audience], with [Navigation groups], a labeled search field, active item, optional count badge and collapse-to-icon control. Make each item actually switch a small content panel. Add focus and hover tooltips in the icon rail, an expanded mobile layout, and keyboard/touch controls. Use the chosen [Accent] and [Light/dark] treatment with a solid reduced-transparency fallback; do not persist a preference unless requested. " + shared,
+          demoTitle:"Collapsible, searchable navigation",
+          demoDescription:"The sample nav changes its content, filters visible destinations and collapses/expands without external assets.",
+          instructions:"Use the toggle, search, or navigation buttons. In narrow layouts, the rail stays visible and labels remain available to assistive technology."
+        },
+        {
+          id:"14", key:"powerbi", title:"Visual PowerBi Report",
+          summary:"Build an interactive HTML report with synthetic sample data, linked visuals and working slicers.",
+          triggers:["Visual PowerBi Report","Power BI style report","Power BI style dashboard"],
+          direction:"Audience: a fictional operations review group. Use case: compare synthetic service volumes by region and category. Direction: restrained report canvas, one hue, compact KPI cards; precise and neutral tone.",
+          brief:"Create a single-file Visual PowerBi Report-style HTML page for [Review audience] about [Topic], using clearly identified synthetic sample data until approved data is supplied. Include a page rail, [Region] and [Category] slicers, a reporting period selector, three KPI cards, one linked bar visual and a chart/table switch. Every slicer must update every metric and visual; clicking a category cross-highlights the report and Reset restores defaults. Label the sample-data status, explain metric definitions and state clearly that this is not a live Power BI report or .pbix file. " + shared,
+          demoTitle:"Linked synthetic report sample",
+          demoDescription:"Change category and period filters, click a bar to cross-highlight, and switch between a chart and table.",
+          instructions:"All values are invented for this demo. Slicers recompute the KPIs and rows; clicking a category filters the linked visuals."
+        }
+      ];
+      const demos = {
+        "one-shot": `<div class="mini-site">
+          <nav class="mini-nav" aria-label="Sample site"><strong>FIELDNOTES</strong><span><a href="#mini-stays">Stays</a> &nbsp; <a href="#mini-story">Our approach</a></span></nav>
+          <section class="mini-hero"><span class="demo-chip">A slower kind of weekend</span><h3>Find your way back to outside.</h3><p>Small-group stays shaped around local trails, thoughtful hosts and unhurried mornings.</p><a class="button primary" href="#mini-stays">Explore the route</a></section>
+          <section class="mini-section" id="mini-stays"><h4>Three stops, one clear path</h4><div class="demo-grid"><article class="demo-card"><h3>01 · Arrive</h3><p>Meet the host and settle in.</p></article><article class="demo-card"><h3>02 · Wander</h3><p>Choose an easy or longer trail.</p></article><article class="demo-card"><h3>03 · Return</h3><p>Share a meal and plan your next day.</p></article></div></section>
+          <section class="mini-section" id="mini-story"><h4>Ask about a future stay</h4><form data-site-form><label>Your email <input name="email" type="email" required autocomplete="email" aria-describedby="form-help"></label><p id="form-help">Demo only: your entry stays in this page.</p><button class="button primary" type="submit">Request details</button><p class="demo-status" data-form-status role="status" aria-live="polite"></p></form></section>
+        </div>`,
+        "scroll": `<div class="story-scroll" tabindex="0" aria-label="Scrollable four-chapter story">
+          <div class="story-progress" aria-hidden="true"><span data-progress></span></div>
+          <div class="story-sticky"><strong data-chapter>Chapter 1 of 4</strong><span data-chapter-title>Prepare the ground</span></div>
+          <section class="story-beat" data-beat><h3>01 · Prepare the ground</h3><p>Start with what the place already offers. Clear a path; leave room for the soil to speak.</p></section>
+          <section class="story-beat" data-beat><h3>02 · Choose what to plant</h3><p>Pick a small mix that suits the season. A little variety gives the next chapter more than one way forward.</p></section>
+          <section class="story-beat" data-beat><h3>03 · Tend, don't hurry</h3><p>Check in, water where needed and let the growing take its own time.</p></section>
+          <section class="story-beat" data-beat><h3>04 · Gather what grew</h3><p>Share the harvest, note what worked and carry the learning into the next season.</p></section>
+        </div>`,
+        "webgl": `<div class="shader-wrap" data-shader-wrap><canvas data-shader aria-label="Decorative animated shader background"></canvas><div class="shader-fallback"><div><h3>Static signal field</h3><p>WebGL isn't available here. The message and CSS illustration remain usable.</p></div></div><div class="shader-copy"><span class="demo-chip">FIELD SENSOR · CONCEPT</span><h3>Read the changes around you.</h3><p>Original shader sketch; decorative only. The message does not depend on animation.</p><button class="button" type="button" data-shader-pause aria-pressed="false">Pause animation</button></div></div>`,
+        "react-bits": `<div class="demo-card rb-card is-active" data-rb-card tabindex="0"><div class="rb-mark" aria-hidden="true" data-rb-mark>01</div><span class="demo-chip" data-rb-count>Study 1 of 3</span><h3 data-rb-title>Shapes in morning light</h3><p data-rb-copy>An original example of animated UI that borrows a design idea, not upstream code.</p><div class="demo-toolbar" style="justify-content:center;margin-top:16px"><button class="button" type="button" data-rb-prev aria-label="Previous study">Previous</button><button class="button primary" type="button" data-rb-next>Next study</button><button class="button" type="button" data-rb-motion aria-pressed="false">Pause tile motion</button></div></div>`,
+        "kinetic-type": `<div><div class="kinetic-line" data-kinetic aria-label="Make room for a brighter idea."><span aria-hidden="true" style="--i:0">Make</span><span aria-hidden="true" style="--i:1">room</span><span aria-hidden="true" style="--i:2">for</span><span aria-hidden="true" style="--i:3">a</span><span aria-hidden="true" style="--i:4">brighter</span><span aria-hidden="true" style="--i:5">idea.</span></div><div class="demo-toolbar" style="justify-content:center"><button class="button primary" type="button" data-kinetic-play>Play headline</button></div></div>`,
+        "magnetic": `<div class="magnetic-stage"><div><button class="magnetic-button" type="button" data-magnetic>Explore the work</button><div class="distort-tile demo-card" tabindex="0" style="margin-top:22px"><h3>Hover, focus or tap</h3><p>The gentle tile tilt is decorative; it does not hide content or replace a normal pointer.</p></div></div></div>`,
+        "transitions": `<div class="transition-stage" data-transition-stage data-mode="curtain"><div class="transition-curtain" aria-hidden="true"></div><div class="transition-copy"><span class="demo-chip" data-project-number>PROJECT 01</span><h3 data-project-title>Quiet forms, open space</h3><p>Use a transition to support continuity, not to delay the destination.</p></div></div>`,
+        "delight": `<div class="demo-toolbar"><button class="button primary" type="button" data-celebrate>Mark milestone complete</button><button class="button" type="button" data-reset-celebration>Reset</button></div><p class="demo-instructions">The optional celebration can be dismissed. No sound, account data or external services are used.</p><div class="milestone" data-milestone hidden><strong>✦ Milestone complete!</strong> A small step worth noticing.</div><div class="play-board"><section class="play-lane" data-lane="todo" aria-label="To do lane"><h3>To do</h3><div class="play-card" data-play-card draggable="true" tabindex="0" aria-label="Seed library card. Use the arrow buttons or Move to completed."><strong>Seed library</strong><span class="demo-chip">Sample task</span></div><div class="demo-toolbar"><button class="button small" type="button" data-move="left" aria-label="Move sample card left">←</button><button class="button small" type="button" data-move="right" aria-label="Move sample card right">→</button><button class="button small primary" type="button" data-move-to>Move to completed</button></div></section><section class="play-lane" data-lane="done" aria-label="Completed lane"><h3>Completed</h3><p data-empty-lane>Nothing here yet. A small step counts.</p></section></div>`,
+        "design-system": `<div class="token-layout"><div class="token-controls"><label>Accent token <input type="color" value="#b11f4b" data-token-color></label><label>Spacing base <input type="range" min="4" max="16" step="4" value="8" data-token-space><span><output data-space-value>8</output> px</span></label><label>Type scale <input type="range" min="90" max="125" step="5" value="100" data-token-type><span><output data-type-value>100</output>%</span></label><button class="button" type="button" data-token-reset>Reset sample tokens</button></div><div class="token-preview" data-token-preview><span class="demo-chip">SYSTEM PREVIEW</span><h3 data-token-heading>Make focus feel effortless.</h3><p>Reusable tokens keep this sample's spacing, emphasis and action in sync.</p><button class="token-action" type="button">Start a focus block</button></div></div>`,
+        "redesign": `<div class="redesign-preview"><aside class="redesign-before is-before" data-before-panel><span class="demo-chip">BEFORE</span><h3 style="margin-top:16px">Book now!!!</h3><p>Lots to read, little guidance. The next step competes with the rest.</p><button class="button small" type="button" disabled>Choose something</button></aside><section class="redesign-after"><span class="demo-chip" data-after-label>AFTER · PROPOSED</span><h3>Find a time that works.</h3><p>Choose a service first; the available steps will follow.</p><button class="button primary" type="button" data-booking-cta>Choose a service</button><p class="demo-status" data-booking-status role="status" aria-live="polite"></p></section></div>`,
+        "delight-audit": `<div class="audit-preview" data-audit-preview><section class="audit-step"><span class="demo-chip" data-audit-progress hidden>STEP 1 OF 3</span><h3>Set up your event</h3><label>Event title <input type="text" data-audit-title></label><p data-audit-example hidden>Example: neighbourhood garden gathering</p><p data-audit-hint>No guidance is selected.</p><button class="button primary" type="button" data-audit-next>Continue</button><button class="button" type="button" data-audit-save hidden>Save draft</button><button class="button" type="button" data-audit-undo hidden>Undo title</button><p class="demo-status" data-audit-status role="status" aria-live="polite"></p></section><section class="audit-cards"><article class="demo-card" data-audit-card="progress"><h3>Show progress</h3><p>A step count reduces uncertainty.</p></article><article class="demo-card" data-audit-card="save"><h3>Save a draft</h3><p>Let people pause without losing work.</p></article><article class="demo-card" data-audit-card="example"><h3>Give an example</h3><p>Clarify what a useful event title looks like.</p></article><article class="demo-card" data-audit-card="undo"><h3>Offer an undo</h3><p>Make correction feel safe.</p></article></section></div>`,
+        "liquid": `<div class="glass-demo" data-glass-demo><div class="glass-sheet glass-shine" data-glass-sheet><span class="demo-chip">WEEKLY MEAL PLAN · SAMPLE</span><h3>Good things, made simple.</h3><p>This panel demonstrates CSS backdrop blur and a restrained pointer highlight over a textured background.</p><button class="button primary" type="button">View this week's plan</button></div></div>`,
+        "glass-nav": `<div class="glass-shell" data-glass-shell><nav class="glass-nav" aria-label="Sample workspace navigation"><div class="demo-toolbar"><button class="button small" type="button" data-nav-toggle aria-label="Collapse navigation" aria-expanded="true">⇤</button><h3 class="nav-text">Studio</h3></div><label class="sr-only" for="nav-search">Search destinations</label><input id="nav-search" type="search" data-nav-search placeholder="Search..." style="width:100%;min-height:38px"><div data-nav-items><button type="button" aria-label="Overview" title="Overview" aria-current="page" data-nav-item="Overview"><span aria-hidden="true">◉</span><span class="nav-text">Overview</span></button><button type="button" aria-label="Projects" title="Projects" data-nav-item="Projects"><span aria-hidden="true">▦</span><span class="nav-text">Projects</span></button><button type="button" aria-label="Notes" title="Notes" data-nav-item="Notes"><span aria-hidden="true">✎</span><span class="nav-text">Notes</span></button></div></nav><section class="glass-content"><span class="demo-chip" data-nav-current>OVERVIEW</span><h3 data-nav-heading>Your work, at a glance.</h3><p data-nav-copy>Choose a destination to change this panel. Search filters the navigation.</p><p class="demo-status" data-nav-status role="status" aria-live="polite"></p></section></div>`,
+        "powerbi": `<div class="report-demo" data-report><div class="report-head"><div><span class="sample-label">ILLUSTRATIVE SAMPLE DATA</span><h3>Service signals</h3><p class="demo-instructions">Synthetic demo only · not live Power BI data or a .pbix report.</p></div><div class="demo-toolbar"><button class="button small" type="button" data-report-view="chart" aria-pressed="true">Chart</button><button class="button small" type="button" data-report-view="table" aria-pressed="false">Table</button><button class="button small" type="button" data-report-reset>Reset</button></div></div><div class="report-controls"><label>Region<select data-report-region><option>All regions</option><option>North</option><option>South</option><option>West</option></select></label><label>Service<select data-report-service><option>All services</option><option>Install</option><option>Support</option><option>Delivery</option></select></label><label>Period<select data-report-period><option value="1">Month</option><option value="2">Quarter</option><option value="3">Year</option></select></label></div><div data-report-output></div><p class="demo-status" data-report-status role="status" aria-live="polite"></p></div>`
       };
-      search.addEventListener("input", update);
-      document.querySelectorAll(".copy").forEach((button) => {
-        button.addEventListener("click", async () => {
-          const text = button.parentElement.querySelector("p").textContent;
-          try {
-            if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard unavailable");
-            await navigator.clipboard.writeText(text);
-            status.textContent = "Example prompt copied.";
-          } catch (error) {
-            status.textContent = "Copy unavailable here. Select and copy the example text instead.";
-          }
-        });
+      const extraNotes = {
+        "react-bits":"Implementation note: choose a named upstream component and license-aware integration only when that is actually requested. This local sample is independently authored.",
+        "webgl":"Capability note: this is a real WebGL fragment shader when supported, not a CSS animation described as WebGL.",
+        "liquid":"Scope note: this is a lightweight CSS glassmorphism-style demo; it does not claim SVG displacement refraction or adaptive luminance sampling.",
+        "powerbi":"Data note: all values are synthetic, local and explicitly labelled. This is an HTML report interaction sample, not a live Power BI connection."
+      };
+      const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+      const cards = document.getElementById("cards");
+      const dialog = document.getElementById("demo-dialog");
+      const content = document.getElementById("demo-content");
+      const status = document.getElementById("demo-status");
+      const search = document.getElementById("search");
+      let activeTrigger = null;
+      let controller = null;
+      let cleanup = [];
+      let shaderResources = null;
+      let animationFrame = 0;
+
+      function promptFor(capability) {
+        return `${capability.direction}\n\n${capability.brief}`;
+      }
+      const routes = ["one-shot","scrollytelling","webgl","react-bits","typography","cursor","transitions","delight","design-system","redesign","delight-audit","liquid-glass","glass-navigation","visual-powerbi-report"];
+      function cardMarkup(capability) {
+        const exact = capability.triggers.map(trigger => `<li>${escapeHTML(trigger)}</li>`).join("");
+        const extra = extraNotes[capability.key] ? `<p class="tag-note">${escapeHTML(extraNotes[capability.key])}</p>` : "";
+        return `<article class="cap-card" id="${routes[Number(capability.id)-1]}" data-search="${escapeHTML((capability.title+" "+capability.summary+" "+capability.triggers.join(" ")).toLocaleLowerCase())}"><span id="cap-${capability.id}"></span>
+          <div class="cap-top"><span class="num">${capability.id}</span><div><h3>${escapeHTML(capability.title)}</h3></div></div>
+          <p class="summary">${escapeHTML(capability.summary)}</p>
+          <p class="label">Exact menu trigger phrases</p><ul class="tags">${exact}</ul>
+          ${extra}
+          <div class="prompt-box"><p id="prompt-${capability.id}">${escapeHTML(promptFor(capability))}</p>
+            <div class="card-actions"><button class="button primary" type="button" data-open-demo="${capability.id}">Try interactive demo</button><button class="button" type="button" data-copy-prompt="${capability.id}">Copy full prompt</button></div>
+          </div>
+        </article>`;
+      }
+      cards.innerHTML = capabilities.map(cardMarkup).join("");
+      if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+
+      function setStatus(message, kind = "") {
+        status.textContent = message;
+        if (kind) status.dataset.kind = kind;
+        else delete status.dataset.kind;
+      }
+      function on(target, event, selector, handler, options = {}) {
+        target.addEventListener(event, e => {
+          const match = selector ? e.target.closest(selector) : target;
+          if (match && (!selector || target.contains(match))) handler(e, match);
+        }, { ...options, signal: controller.signal });
+      }
+      function resetDemoResources() {
+        if (controller) controller.abort();
+        controller = null;
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        cleanup.splice(0).forEach(dispose => dispose());
+        if (shaderResources) {
+          const { gl, program, buffer } = shaderResources;
+          if (program) gl.deleteProgram(program);
+          if (buffer) gl.deleteBuffer(buffer);
+          const lose = gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+          shaderResources = null;
+        }
+      }
+      function openDemo(id, trigger) {
+        const capability = capabilities.find(item => item.id === id);
+        if (!capability) return;
+        resetDemoResources();
+        controller = new AbortController();
+        activeTrigger = trigger;
+        document.getElementById("dialog-kicker").textContent = `CAPABILITY ${capability.id} · ${capability.title}`;
+        document.getElementById("dialog-title").textContent = capability.demoTitle;
+        document.getElementById("dialog-description").textContent = capability.demoDescription;
+        document.getElementById("demo-instructions").textContent = capability.instructions;
+        document.getElementById("demo-toolbar").replaceChildren();
+        content.innerHTML = demos[capability.key];
+        setStatus("");
+        dialog.showModal();
+        dialog.querySelector("[data-close-dialog]").focus();
+        attachDemo(capability.key);
+      }
+      function closeDialog() {
+        if (dialog.open) dialog.close();
+      }
+      dialog.addEventListener("close", () => {
+        resetDemoResources();
+        content.replaceChildren();
+        if (activeTrigger && activeTrigger.isConnected) activeTrigger.focus();
+        activeTrigger = null;
       });
-      document.documentElement.classList.add("js");
+      dialog.addEventListener("click", event => {
+        if (event.target.closest("[data-close-dialog]")) closeDialog();
+      });
+      dialog.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length && !el.closest("[hidden]"));
+        if (!focusable.length) { event.preventDefault(); return; }
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      });
+
+      function initShader() {
+        const canvas = content.querySelector("[data-shader]");
+        const wrapper = content.querySelector("[data-shader-wrap]");
+        if (!canvas || !wrapper) return;
+        let gl;
+        try { gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }); }
+        catch (error) { wrapper.classList.add("no-webgl"); setStatus("WebGL could not start; showing the CSS fallback.", "warning"); return; }
+        if (!gl) { wrapper.classList.add("no-webgl"); setStatus("WebGL is unavailable in this browser; showing the CSS fallback.", "warning"); return; }
+        const vertex = "attribute vec2 p; void main(){ gl_Position=vec4(p,0.0,1.0); }";
+        const fragment = "precision mediump float; uniform vec2 resolution; uniform float time; uniform vec3 accent; uniform vec3 linkColor; void main(){ vec2 uv=gl_FragCoord.xy/resolution; vec2 p=uv-.5; float wave=sin(p.x*7.0+time*.45)*cos(p.y*6.0-time*.32); float glow=smoothstep(.72,.02,length(p+vec2(wave*.08,0.0))); vec3 base=mix(vec3(.12,.13,.17),accent,.22+glow*.42); base=mix(base,linkColor,smoothstep(.35,.9,uv.x+wave*.1)*.34); gl_FragColor=vec4(base,1.0); }";
+        const compile = (type, source) => {
+          const shader = gl.createShader(type);
+          if (!shader) throw new Error("Shader allocation failed.");
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            const message = gl.getShaderInfoLog(shader) || "Shader compilation failed.";
+            gl.deleteShader(shader);
+            throw new Error(message);
+          }
+          return shader;
+        };
+        try {
+          const vs = compile(gl.VERTEX_SHADER, vertex);
+          const fs = compile(gl.FRAGMENT_SHADER, fragment);
+          const program = gl.createProgram();
+          if (!program) throw new Error("WebGL program allocation failed.");
+          gl.attachShader(program, vs);
+          gl.attachShader(program, fs);
+          gl.linkProgram(program);
+          gl.deleteShader(vs);
+          gl.deleteShader(fs);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            const message = gl.getProgramInfoLog(program) || "Shader link failed.";
+            gl.deleteProgram(program);
+            throw new Error(message);
+          }
+          const buffer = gl.createBuffer();
+          if (!buffer) { gl.deleteProgram(program); throw new Error("WebGL buffer allocation failed."); }
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+          gl.useProgram(program);
+          const position = gl.getAttribLocation(program, "p");
+          gl.enableVertexAttribArray(position);
+          gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+          const resolution = gl.getUniformLocation(program, "resolution");
+          const time = gl.getUniformLocation(program, "time");
+          const accentLocation = gl.getUniformLocation(program, "accent");
+          const linkLocation = gl.getUniformLocation(program, "linkColor");
+          const colorVector = value => {
+            const hex = value.trim();
+            const match = /^#([0-9a-f]{6})$/i.exec(hex);
+            return match ? [0,2,4].map(i => parseInt(match[1].slice(i,i+2),16)/255) : [.69,.12,.29];
+          };
+          const rootStyle = getComputedStyle(document.documentElement);
+          gl.uniform3fv(accentLocation, colorVector(rootStyle.getPropertyValue("--cp-accent")));
+          gl.uniform3fv(linkLocation, colorVector(rootStyle.getPropertyValue("--cp-link")));
+          shaderResources = { gl, program, buffer };
+          const resize = () => {
+            const rect = wrapper.getBoundingClientRect();
+            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+            canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform2f(resolution, canvas.width, canvas.height);
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) gl.uniform1f(time, 0);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+          };
+          const observer = new ResizeObserver(resize);
+          observer.observe(wrapper);
+          cleanup.push(() => observer.disconnect());
+          resize();
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const start = performance.now();
+            const draw = now => {
+              if (!dialog.open || !shaderResources) return;
+              gl.uniform1f(time, (now - start) / 1000);
+              gl.drawArrays(gl.TRIANGLES, 0, 6);
+              animationFrame = requestAnimationFrame(draw);
+            };
+            animationFrame = requestAnimationFrame(draw);
+            on(dialog, "click", "[data-shader-pause]", (event, button) => {
+              const paused = button.getAttribute("aria-pressed") !== "true";
+              button.setAttribute("aria-pressed", String(paused));
+              button.textContent = paused ? "Resume animation" : "Pause animation";
+              if (paused) { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+              else animationFrame = requestAnimationFrame(draw);
+            });
+          } else {
+            const button = content.querySelector("[data-shader-pause]");
+            button.disabled = true;
+            button.textContent = "Motion reduced";
+          }
+          canvas.addEventListener("webglcontextlost", event => {
+            event.preventDefault();
+            if (animationFrame) cancelAnimationFrame(animationFrame);
+            animationFrame = 0;
+            wrapper.classList.add("no-webgl");
+            setStatus("WebGL context was lost; the CSS fallback is now shown.", "warning");
+          }, { signal: controller.signal });
+        } catch (error) {
+          wrapper.classList.add("no-webgl");
+          setStatus(`WebGL shader initialization failed; showing CSS fallback. ${error.message}`, "warning");
+        }
+      }
+
+      function attachDemo(key) {
+        on(dialog, "submit", "[data-site-form]", event => {
+          event.preventDefault();
+          const form = event.target;
+          const field = form.elements.email;
+          const message = content.querySelector("[data-form-status]");
+          if (!field.checkValidity()) { field.reportValidity(); message.textContent = "Enter a valid email address to preview the success state."; return; }
+          message.textContent = "Thanks — this local demo recorded no data and sent nothing.";
+          message.dataset.kind = "success";
+          form.reset();
+        });
+        if (key === "scroll") {
+          const scroller = content.querySelector(".story-scroll");
+          const progress = content.querySelector("[data-progress]");
+          const title = content.querySelector("[data-chapter-title]");
+          const count = content.querySelector("[data-chapter]");
+          const beats = [...content.querySelectorAll("[data-beat]")];
+          const update = () => {
+            const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            const value = Math.min(1, Math.max(0, scroller.scrollTop / max));
+            progress.style.width = `${Math.round(value * 100)}%`;
+            const index = Math.min(beats.length - 1, Math.floor(value * beats.length));
+            count.textContent = `Chapter ${index + 1} of ${beats.length}`;
+            title.textContent = beats[index].querySelector("h3").textContent.replace(/^\d+\s·\s/, "");
+          };
+          scroller.addEventListener("scroll", update, { passive: true, signal: controller.signal });
+          update();
+        }
+        if (key === "webgl") initShader();
+        if (key === "react-bits") {
+          const states = [
+            ["01","Shapes in morning light","A quiet hover lift keeps the featured item in view."],
+            ["02","Colour, held in balance","The active label and count change with the selected panel."],
+            ["03","A pause between visits","The interaction stays in place and does not auto-advance."]
+          ];
+          let index = 0;
+          const render = () => {
+            const [number, title, copy] = states[index];
+            content.querySelector("[data-rb-mark]").textContent = number;
+            content.querySelector("[data-rb-count]").textContent = `Study ${index + 1} of ${states.length}`;
+            content.querySelector("[data-rb-title]").textContent = title;
+            content.querySelector("[data-rb-copy]").textContent = copy;
+          };
+          on(dialog, "click", "[data-rb-next]", () => { index = (index + 1) % states.length; render(); });
+          on(dialog, "click", "[data-rb-prev]", () => { index = (index + states.length - 1) % states.length; render(); });
+          on(dialog, "click", "[data-rb-motion]", (event, button) => {
+            const card = content.querySelector("[data-rb-card]");
+            const paused = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(paused));
+            button.textContent = paused ? "Resume tile motion" : "Pause tile motion";
+            card.classList.toggle("is-active", !paused);
+          });
+          on(dialog, "keydown", "[data-rb-card]", event => {
+            if (event.key === "ArrowRight") { index = (index + 1) % states.length; render(); }
+            if (event.key === "ArrowLeft") { index = (index + states.length - 1) % states.length; render(); }
+          });
+        }
+        if (key === "kinetic-type") {
+          on(dialog, "click", "[data-kinetic-play]", (event, button) => {
+            const line = content.querySelector("[data-kinetic]");
+            line.classList.remove("playing");
+            void line.offsetWidth;
+            line.classList.add("playing");
+            button.textContent = "Replay headline";
+            setStatus("Headline reveal played. The full phrase remains available to screen readers.");
+          });
+        }
+        if (key === "magnetic") {
+          const button = content.querySelector("[data-magnetic]");
+          const stage = content.querySelector(".magnetic-stage");
+          const finePointer = matchMedia("(pointer: fine)").matches;
+          if (finePointer && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            stage.addEventListener("pointermove", event => {
+              const rect = button.getBoundingClientRect();
+              const dx = event.clientX - (rect.left + rect.width / 2);
+              const dy = event.clientY - (rect.top + rect.height / 2);
+              const distance = Math.hypot(dx, dy);
+              const strength = Math.max(0, 1 - distance / 190);
+              button.style.transform = `translate(${Math.max(-12,Math.min(12,dx*.08*strength))}px,${Math.max(-8,Math.min(8,dy*.08*strength))}px)`;
+            }, { signal: controller.signal });
+            stage.addEventListener("pointerleave", () => { button.style.transform = ""; }, { signal: controller.signal });
+          }
+          on(dialog, "click", "[data-magnetic]", (event, target) => {
+            if (!finePointer) target.classList.toggle("is-touched");
+            setStatus("The CTA works with a normal click or keyboard activation.");
+          });
+        }
+        if (key === "transitions") {
+          const stage = content.querySelector("[data-transition-stage]");
+          const title = content.querySelector("[data-project-title]");
+          const number = content.querySelector("[data-project-number]");
+          const modes = ["curtain","iris","fade"];
+          let project = 1;
+          let mode = "curtain";
+          const renderMode = () => {
+            project = project === 1 ? 2 : 1;
+            stage.dataset.mode = mode;
+            title.textContent = project % 2 ? "Quiet forms, open space" : "A path through the shade";
+            number.textContent = `PROJECT 0${project}`;
+            stage.classList.remove("run");
+            void stage.offsetWidth;
+            stage.classList.add("run");
+            setStatus(`${mode} transition: project ${project}.`);
+          };
+          const toolbar = document.getElementById("demo-toolbar");
+          toolbar.innerHTML = `<span class="demo-chip">Transition</span><button class="button small" type="button" data-transition-mode>Choose family</button><button class="button primary" type="button" data-transition-run>Change project</button>`;
+          on(dialog, "click", "[data-transition-mode]", () => { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; stage.dataset.mode = mode; setStatus(`Selected ${mode} for the next project change.`); });
+          on(dialog, "click", "[data-transition-run]", renderMode);
+        }
+        if (key === "delight") {
+          const card = content.querySelector("[data-play-card]");
+          const lanes = [...content.querySelectorAll("[data-lane]")];
+          const moveTo = lane => {
+            if (lane === "done") {
+              lanes[1].append(card);
+              card.setAttribute("aria-label", "Seed library card, completed.");
+              const empty = content.querySelector("[data-empty-lane]");
+              if (empty) empty.remove();
+              setStatus("Seed library moved to completed. Use the left arrow to move it back.", "success");
+            } else {
+              lanes[0].append(card);
+              card.setAttribute("aria-label", "Seed library card. Use the arrow buttons or Move to completed.");
+              setStatus("Seed library returned to the to do lane.");
+            }
+          };
+          card.addEventListener("dragstart", event => event.dataTransfer.setData("text/plain", "seed-library"), { signal: controller.signal });
+          lanes.forEach(lane => {
+            lane.addEventListener("dragover", event => { event.preventDefault(); lane.classList.add("is-over"); }, { signal: controller.signal });
+            lane.addEventListener("dragleave", () => lane.classList.remove("is-over"), { signal: controller.signal });
+            lane.addEventListener("drop", event => {
+              event.preventDefault();
+              lane.classList.remove("is-over");
+              if (event.dataTransfer.getData("text/plain") === "seed-library") moveTo(lane.dataset.lane);
+            }, { signal: controller.signal });
+            lane.addEventListener("pointerup", event => {
+              if (event.target.closest("[data-play-card]")) return;
+              if (card.dataset.pointerArmed === "true") moveTo(lane.dataset.lane);
+            }, { signal: controller.signal });
+          });
+          on(dialog, "pointerdown", "[data-play-card]", (event, target) => {
+            target.dataset.pointerArmed = "true";
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const finish = up => {
+              if (Math.hypot(up.clientX - startX, up.clientY - startY) > 24) {
+                const lane = document.elementFromPoint(up.clientX, up.clientY)?.closest("[data-lane]");
+                if (lane) moveTo(lane.dataset.lane);
+              }
+              target.dataset.pointerArmed = "false";
+            };
+            document.addEventListener("pointerup", finish, { once: true, signal: controller.signal });
+          });
+          on(dialog, "click", "[data-move-to]", () => moveTo("done"));
+          on(dialog, "click", "[data-move]", (event, button) => {
+            const current = card.closest("[data-lane]").dataset.lane;
+            moveTo(button.dataset.move === "right" ? (current === "todo" ? "done" : "todo") : (current === "done" ? "todo" : "done"));
+          });
+          on(dialog, "click", "[data-celebrate]", () => {
+            content.querySelector("[data-milestone]").hidden = false;
+            setStatus("Milestone complete. Select Reset to dismiss.", "success");
+          });
+          on(dialog, "click", "[data-reset-celebration]", () => { content.querySelector("[data-milestone]").hidden = true; setStatus("Milestone preview reset."); moveTo("todo"); });
+        }
+        if (key === "design-system") {
+          const preview = content.querySelector("[data-token-preview]");
+          const color = content.querySelector("[data-token-color]");
+          const space = content.querySelector("[data-token-space]");
+          const type = content.querySelector("[data-token-type]");
+          const render = () => {
+            preview.style.setProperty("--demo-accent", color.value);
+            preview.style.padding = `${Number(space.value) * 2}px`;
+            preview.style.fontSize = `${type.value}%`;
+            content.querySelector("[data-space-value]").value = space.value;
+            content.querySelector("[data-type-value]").value = type.value;
+            content.querySelector("[data-token-heading]").style.fontSize = `calc(1.35rem * ${Number(type.value) / 100})`;
+          };
+          [color,space,type].forEach(input => input.addEventListener("input", render, { signal: controller.signal }));
+          on(dialog, "click", "[data-token-reset]", () => { color.value = "#b11f4b"; space.value = "8"; type.value = "100"; render(); setStatus("Sample token values restored."); });
+          render();
+        }
+        if (key === "redesign") {
+          on(dialog, "click", "[data-before-panel]", (event, panel) => {
+            panel.classList.toggle("is-before");
+          });
+          const toolbar = document.getElementById("demo-toolbar");
+          toolbar.innerHTML = `<button class="button small" type="button" data-compare aria-pressed="true">Show before</button><span class="demo-chip">ORIGINAL SAMPLE, NOT A BRAND REDESIGN</span>`;
+          on(dialog, "click", "[data-compare]", (event, button) => {
+            const before = content.querySelector("[data-before-panel]");
+            const isBefore = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(isBefore));
+            button.textContent = isBefore ? "Show before" : "Show after only";
+            before.hidden = !isBefore;
+            content.querySelector("[data-after-label]").textContent = isBefore ? "AFTER · PROPOSED" : "REDESIGNED HIERARCHY";
+          });
+          on(dialog, "click", "[data-booking-cta]", () => {
+            const message = content.querySelector("[data-booking-status]");
+            message.textContent = "Service selection opened in this local sample; no booking was made.";
+            message.dataset.kind = "success";
+          });
+        }
+        if (key === "delight-audit") {
+          const choices = [
+            ["progress","Show a clear step count."],["save","Offer a save-and-return draft."],
+            ["example","Add a short, concrete title example."],["undo","Add an undo affordance after edits."]
+          ];
+          const toolbar = document.getElementById("demo-toolbar");
+          toolbar.innerHTML = choices.map(([id,label]) => `<button class="button small" type="button" data-audit-choice="${id}" aria-pressed="false">${label}</button>`).join("");
+          on(dialog, "click", "[data-audit-choice]", (event, button) => {
+            const active = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(active));
+            const card = content.querySelector(`[data-audit-card="${button.dataset.auditChoice}"]`);
+            card.classList.toggle("is-highlighted", active);
+            const selected = [...dialog.querySelectorAll("[data-audit-choice][aria-pressed=true]")].map(item => item.dataset.auditChoice);
+            ["progress","save","example","undo"].forEach(name => { content.querySelector(`[data-audit-${name}]`).hidden = !selected.includes(name); });
+            const preview = content.querySelector("[data-audit-preview]");
+            preview.classList.toggle("is-improved", selected.length > 0);
+            content.querySelector("[data-audit-hint]").textContent = selected.length ? `${selected.length} optional improvement${selected.length === 1 ? "" : "s"} selected.` : "No guidance is selected.";
+            setStatus(selected.length ? `Applied ${selected.length} recommendation${selected.length === 1 ? "" : "s"} to the preview.` : "Baseline restored.");
+          });
+          on(dialog, "click", "[data-audit-next]", () => {
+            content.querySelector("[data-audit-status]").textContent = "A short preview of the next step is ready. No event was published.";
+          });
+          on(dialog, "click", "[data-audit-save]", () => { content.querySelector("[data-audit-status]").textContent = "Draft saved for this preview only; nothing was sent or persisted."; });
+          on(dialog, "click", "[data-audit-undo]", () => { content.querySelector("[data-audit-title]").value = ""; content.querySelector("[data-audit-status]").textContent = "Title cleared."; });
+        }
+        if (key === "liquid") {
+          const stage = content.querySelector("[data-glass-demo]");
+          const sheet = content.querySelector("[data-glass-sheet]");
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            stage.addEventListener("pointermove", event => {
+              if (stage.dataset.motionPaused === "true") return;
+              const rect = sheet.getBoundingClientRect();
+              sheet.style.setProperty("--shine-x", `${(event.clientX - rect.left) / rect.width * 100}%`);
+              sheet.style.setProperty("--shine-y", `${(event.clientY - rect.top) / rect.height * 100}%`);
+            }, { signal: controller.signal });
+          }
+          const toolbar = document.getElementById("demo-toolbar");
+          toolbar.innerHTML = `<button class="button small" type="button" data-glass-backdrop>Change textured backdrop</button><button class="button small" type="button" data-glass-solid aria-pressed="false">Reduce transparency</button><button class="button small" type="button" data-glass-motion>Motion: system setting</button>`;
+          on(dialog, "click", "[data-glass-backdrop]", () => stage.classList.toggle("light"));
+          on(dialog, "click", "[data-glass-solid]", (event, button) => {
+            const solid = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(solid));
+            button.textContent = solid ? "Restore glass" : "Reduce transparency";
+            stage.classList.toggle("solid", solid);
+            setStatus(solid ? "Solid surface enabled." : "CSS glass blur restored.");
+          });
+          on(dialog, "click", "[data-glass-motion]", (event, button) => {
+            const paused = button.getAttribute("aria-pressed") !== "true";
+            button.setAttribute("aria-pressed", String(paused));
+            stage.dataset.motionPaused = String(paused);
+            button.textContent = paused ? "Motion paused" : "Motion: system setting";
+          });
+        }
+        if (key === "glass-nav") {
+          on(dialog, "click", "[data-nav-toggle]", (event, button) => {
+            const shell = content.querySelector("[data-glass-shell]");
+            const collapsed = shell.classList.toggle("collapsed");
+            button.setAttribute("aria-expanded", String(!collapsed));
+            button.setAttribute("aria-label", collapsed ? "Expand navigation" : "Collapse navigation");
+            button.textContent = collapsed ? "⇥" : "⇤";
+          });
+          on(dialog, "click", "[data-nav-item]", (event, button) => {
+            content.querySelectorAll("[data-nav-item]").forEach(item => item.removeAttribute("aria-current"));
+            button.setAttribute("aria-current", "page");
+            content.querySelector("[data-nav-current]").textContent = button.dataset.navItem.toUpperCase();
+            content.querySelector("[data-nav-heading]").textContent = `${button.dataset.navItem}, at a glance.`;
+            content.querySelector("[data-nav-copy]").textContent = `This panel changed to ${button.dataset.navItem}.`;
+            content.querySelector("[data-nav-status]").textContent = `${button.dataset.navItem} selected.`;
+          });
+          on(dialog, "input", "[data-nav-search]", (event, input) => {
+            const query = input.value.toLocaleLowerCase();
+            let count = 0;
+            content.querySelectorAll("[data-nav-item]").forEach(item => {
+              item.hidden = !item.dataset.navItem.toLocaleLowerCase().includes(query);
+              if (!item.hidden) count++;
+            });
+            content.querySelector("[data-nav-status]").textContent = query ? `${count} destinations match.` : "";
+          });
+        }
+        if (key === "powerbi") initReport();
+      }
+
+      function initReport() {
+        const report = content.querySelector("[data-report]");
+        const data = [
+          { region:"North", service:"Install", month:18, quarter:53, year:188 },
+          { region:"North", service:"Support", month:24, quarter:68, year:236 },
+          { region:"North", service:"Delivery", month:15, quarter:44, year:154 },
+          { region:"South", service:"Install", month:13, quarter:37, year:131 },
+          { region:"South", service:"Support", month:20, quarter:58, year:202 },
+          { region:"South", service:"Delivery", month:16, quarter:46, year:162 },
+          { region:"West", service:"Install", month:17, quarter:49, year:171 },
+          { region:"West", service:"Support", month:21, quarter:61, year:216 },
+          { region:"West", service:"Delivery", month:12, quarter:35, year:124 }
+        ];
+        let highlight = "";
+        let view = "chart";
+        const region = report.querySelector("[data-report-region]");
+        const service = report.querySelector("[data-report-service]");
+        const period = report.querySelector("[data-report-period]");
+        const output = report.querySelector("[data-report-output]");
+        const valuesFor = () => data.filter(row => (region.value === "All regions" || row.region === region.value) && (service.value === "All services" || row.service === service.value)).map(row => ({ ...row, value:row[period.value === "1" ? "month" : period.value === "2" ? "quarter" : "year"] }));
+        const render = () => {
+          const rows = valuesFor();
+          const selectedRows = highlight ? rows.filter(row => `${row.region} ${row.service}` === highlight) : rows;
+          const total = selectedRows.reduce((sum,row) => sum + row.value,0);
+          const avg = selectedRows.length ? Math.round(total / selectedRows.length) : 0;
+          const top = selectedRows.reduce((max,row) => Math.max(max,row.value),0);
+          const maxBar = Math.max(1, ...rows.map(row => row.value));
+          report.classList.toggle("has-selection", !!highlight);
+          const kpis = `<div class="report-kpis"><div class="report-kpi"><span>Selected volume</span><strong>${total}</strong></div><div class="report-kpi"><span>Average per group</span><strong>${avg}</strong></div><div class="report-kpi"><span>Largest group</span><strong>${top}</strong></div></div>`;
+          const chart = `<div class="report-visual" aria-label="Service volumes by region and service"><strong>Volume by service</strong><div class="report-bars">${rows.map(row => {
+            const label = `${row.region} ${row.service}`;
+            const selected = !highlight || highlight === label;
+            return `<button type="button" class="report-bar ${selected ? "is-selected" : ""}" data-report-cat="${escapeHTML(label)}" aria-pressed="${highlight === label}" aria-label="${escapeHTML(label)}: ${row.value} sample units"><i style="height:${Math.max(12,Math.round(row.value/maxBar*112))}px"></i><span>${escapeHTML(row.region)}<br>${escapeHTML(row.service)}</span></button>`;
+          }).join("")}</div></div>`;
+          const table = `<div class="report-visual"><table class="report-table"><thead><tr><th>Region</th><th>Service</th><th>Sample volume</th></tr></thead><tbody>${rows.map(row => {
+            const label = `${row.region} ${row.service}`;
+            return `<tr data-report-cat="${escapeHTML(label)}" class="${!highlight || highlight === label ? "is-selected" : ""}"><td>${escapeHTML(row.region)}</td><td>${escapeHTML(row.service)}</td><td>${row.value}</td></tr>`;
+          }).join("")}</tbody></table></div>`;
+          output.innerHTML = kpis + (view === "chart" ? chart : table);
+          report.querySelectorAll("[data-report-view]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.reportView === view)));
+        };
+        [region,service,period].forEach(select => select.addEventListener("change", () => { highlight = ""; render(); setStatus("Slicers updated linked KPIs and visuals."); }, { signal: controller.signal }));
+        on(dialog, "click", "[data-report-view]", (event, button) => { view = button.dataset.reportView; render(); });
+        on(dialog, "click", "[data-report-reset]", () => {
+          region.selectedIndex = 0; service.selectedIndex = 0; period.value = "1"; highlight = ""; view = "chart"; render(); setStatus("All sample filters and cross-highlights reset.");
+        });
+        on(dialog, "click", "[data-report-cat]", (event, element) => {
+          const next = element.dataset.reportCat;
+          highlight = highlight === next ? "" : next;
+          render();
+          setStatus(highlight ? `${highlight} cross-highlighted.` : "Cross-highlight cleared.");
+        });
+        render();
+      }
+
+      function manualSelectPrompt(node, statusNode) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        statusNode.textContent = "Clipboard access failed or is unavailable. The full prompt is selected; press Ctrl+C (or Command+C) to copy it manually.";
+        statusNode.dataset.kind = "warning";
+      }
+      cards.addEventListener("click", async event => {
+        const demoButton = event.target.closest("[data-open-demo]");
+        if (demoButton) { openDemo(demoButton.dataset.openDemo, demoButton); return; }
+        const copyButton = event.target.closest("[data-copy-prompt]");
+        if (!copyButton) return;
+        const promptNode = document.getElementById(`prompt-${copyButton.dataset.copyPrompt}`);
+        const card = copyButton.closest(".cap-card");
+        const statusNode = card.querySelector(".copy-status");
+        if (!statusNode) {
+          const message = document.createElement("p");
+          message.className = "copy-status demo-status";
+          message.setAttribute("role", "status");
+          message.setAttribute("aria-live", "polite");
+          copyButton.parentElement.after(message);
+        }
+        const targetStatus = card.querySelector(".copy-status");
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard API unavailable in this context.");
+          await navigator.clipboard.writeText(promptNode.textContent);
+          targetStatus.textContent = "Full prompt copied.";
+          targetStatus.dataset.kind = "success";
+        } catch (error) {
+          manualSelectPrompt(promptNode, targetStatus);
+        }
+      });
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLocaleLowerCase();
+        const items = [...cards.querySelectorAll(".cap-card")];
+        let visible = 0;
+        items.forEach(item => {
+          const matches = !query || item.textContent.toLocaleLowerCase().includes(query) || item.dataset.search.includes(query);
+          item.hidden = !matches;
+          if (matches) visible++;
+        });
+        const result = document.getElementById("results");
+        result.textContent = query ? visible ? `${visible} of ${items.length} capabilities match “${search.value.trim()}”. Trigger phrases are searched as exact text too.` : `No results for “${search.value.trim()}”. Try a trigger phrase, or clear the search.` : `${items.length} capabilities. Exact trigger phrases are searchable.`;
+      });
+      search.dispatchEvent(new Event("input"));
     })();
   </script>
 </body>
