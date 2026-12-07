@@ -473,11 +473,11 @@
         },
         {
           id:"12", key:"liquid", title:"Liquid mode — glassmorphism",
-          summary:"Compare full liquid-glass-style reactivity with a lighter, static glassmorphism tier.",
+          summary:"Explore a textured glassmorphism panel with a pointer highlight and solid fallback.",
           triggers:["Liquid","make it liquid","liquid glass","Liquid dashboard","glassmorphism"],
           direction:"Audience: a home cook checking a fictional weekly meal plan. Use case: scan a few tasks over a textured background. Direction: bright, softly iridescent and readable; calm, practical tone. Default recommendation: mixed tier, one expressive surface and lighter content tiles.",
           brief:"Make a [Page / dashboard / component] for [Audience] in Liquid mode. Explicitly choose Liquid Glass, lighter glassmorphism or a mixed tier, and explain the choice against content density and device performance. Use a textured, original background; make glass readable with an opaque/scrim fallback, pointer specular only where appropriate, and no more than three stacked blur layers. Provide a reduced-transparency solid mode and a reduced-motion static version; do not use Apple-owned icons, fonts or wallpaper. " + shared,
-          demoTitle:"Glass tiers and solid fallback",
+          demoTitle:"Textured glass and solid fallback",
           demoDescription:"A textured local backdrop sits behind a glass panel; compare its motion, palette and transparency fallback.",
           instructions:"Change the backdrop, turn off transparency or reduce motion. This demo uses CSS blur and specular light, not a refraction shader."
         },
@@ -637,10 +637,17 @@
         const canvas = content.querySelector("[data-shader]");
         const wrapper = content.querySelector("[data-shader-wrap]");
         if (!canvas || !wrapper) return;
+        const unavailable = message => {
+          wrapper.classList.add("no-webgl");
+          const button = content.querySelector("[data-shader-pause]");
+          button.disabled = true;
+          button.textContent = "Animation unavailable";
+          setStatus(message, "warning");
+        };
         let gl;
         try { gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }); }
-        catch (error) { wrapper.classList.add("no-webgl"); setStatus("WebGL could not start; showing the CSS fallback.", "warning"); return; }
-        if (!gl) { wrapper.classList.add("no-webgl"); setStatus("WebGL is unavailable in this browser; showing the CSS fallback.", "warning"); return; }
+        catch (error) { unavailable("WebGL could not start; showing the CSS fallback."); return; }
+        if (!gl) { unavailable("WebGL is unavailable in this browser; showing the CSS fallback."); return; }
         const vertex = "attribute vec2 p; void main(){ gl_Position=vec4(p,0.0,1.0); }";
         const fragment = "precision mediump float; uniform vec2 resolution; uniform float time; uniform vec3 accent; uniform vec3 linkColor; void main(){ vec2 uv=gl_FragCoord.xy/resolution; vec2 p=uv-.5; float wave=sin(p.x*7.0+time*.45)*cos(p.y*6.0-time*.32); float glow=smoothstep(.72,.02,length(p+vec2(wave*.08,0.0))); vec3 base=mix(vec3(.12,.13,.17),accent,.22+glow*.42); base=mix(base,linkColor,smoothstep(.35,.9,uv.x+wave*.1)*.34); gl_FragColor=vec4(base,1.0); }";
         const compile = (type, source) => {
@@ -730,12 +737,10 @@
             event.preventDefault();
             if (animationFrame) cancelAnimationFrame(animationFrame);
             animationFrame = 0;
-            wrapper.classList.add("no-webgl");
-            setStatus("WebGL context was lost; the CSS fallback is now shown.", "warning");
+            unavailable("WebGL context was lost; the CSS fallback is now shown.");
           }, { signal: controller.signal });
         } catch (error) {
-          wrapper.classList.add("no-webgl");
-          setStatus(`WebGL shader initialization failed; showing CSS fallback. ${error.message}`, "warning");
+          unavailable(`WebGL shader initialization failed; showing CSS fallback. ${error.message}`);
         }
       }
 
@@ -894,7 +899,9 @@
           on(dialog, "click", "[data-move-to]", () => moveTo("done"));
           on(dialog, "click", "[data-move]", (event, button) => {
             const current = card.closest("[data-lane]").dataset.lane;
-            moveTo(button.dataset.move === "right" ? (current === "todo" ? "done" : "todo") : (current === "done" ? "todo" : "done"));
+            const destination = button.dataset.move === "right" ? "done" : "todo";
+            if (destination === current) setStatus(`The card is already in ${current === "done" ? "completed" : "to do"}.`);
+            else moveTo(destination);
           });
           on(dialog, "click", "[data-celebrate]", () => {
             content.querySelector("[data-milestone]").hidden = false;
@@ -917,6 +924,7 @@
           };
           [color,space,type].forEach(input => input.addEventListener("input", render, { signal: controller.signal }));
           on(dialog, "click", "[data-token-reset]", () => { color.value = "#b11f4b"; space.value = "8"; type.value = "100"; render(); setStatus("Sample token values restored."); });
+          on(dialog, "click", ".token-action", () => setStatus("Focus block preview started; no timer or data is saved."));
           render();
         }
         if (key === "redesign") {
@@ -978,6 +986,7 @@
           const toolbar = document.getElementById("demo-toolbar");
           toolbar.innerHTML = `<button class="button small" type="button" data-glass-backdrop>Change textured backdrop</button><button class="button small" type="button" data-glass-solid aria-pressed="false">Reduce transparency</button><button class="button small" type="button" data-glass-motion>Motion: system setting</button>`;
           on(dialog, "click", "[data-glass-backdrop]", () => stage.classList.toggle("light"));
+          on(dialog, "click", "[data-glass-sheet] .button", () => setStatus("Meal plan preview selected; no data was saved."));
           on(dialog, "click", "[data-glass-solid]", (event, button) => {
             const solid = button.getAttribute("aria-pressed") !== "true";
             button.setAttribute("aria-pressed", String(solid));
