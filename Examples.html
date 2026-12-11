@@ -285,6 +285,34 @@
     @media (prefers-reduced-transparency: reduce) {
       .glass-sheet, .glass-nav, .story-sticky, .dialog-head, .topbar { background: var(--cp-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
+    .practice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0 3rem; }
+    .practice { min-width:0; padding:1.4rem; border:1px solid var(--cp-border); border-radius:1rem; background:var(--cp-surface); }
+    .practice h3 { margin:.3rem 0; } .practice p { max-width:65ch; }
+    .practice label { display:block; font-weight:600; margin:.8rem 0; }
+    .practice fieldset { border:0; padding:0; margin:0; min-width:0; }
+    .practice input:not([type=range]), .practice select { display:block; width:100%; min-height:44px; margin-top:.3rem; padding:.5rem; border:1px solid var(--cp-border-strong); border-radius:.4rem; background:var(--cp-bg); color:var(--cp-text); }
+    .practice :focus-visible, #practice-drawer-dialog :focus-visible { outline:3px solid var(--cp-accent); outline-offset:3px; }
+    .practice details { margin-top:1rem; padding-top:.7rem; border-top:1px solid var(--cp-border); }
+    .practice summary { cursor:pointer; font-weight:700; } .practice [role=status], .practice [role=alert] { min-height:1.5em; }
+    .practice .error { color:var(--cp-danger); font-weight:700; } .practice [hidden] { display:none !important; }
+    .practice-output { padding:1rem; background:var(--cp-bg-elevated); border:1px solid var(--cp-border); border-radius:.6rem; }
+    .practice-controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+    .practice-table-wrap { overflow-x:auto; } .practice table { width:100%; border-collapse:collapse; text-align:left; }
+    .practice th, .practice td { padding:.5rem; border-bottom:1px solid var(--cp-border); }
+    .practice-bar { display:inline-block; block-size:.7rem; background:var(--cp-accent); border-radius:1rem; }
+    .practice input[type=range] { max-width:100%; }
+    .practice-host { container-type:inline-size; overflow:auto; max-width:100%; min-width: min(100%, 220px); border:1px dashed var(--cp-border-strong); }
+    .practice-component { display:grid; gap:.8rem; padding:1rem; background:var(--cp-bg-elevated); }
+    .practice-component-icon { display:grid; place-items:center; min-height:5rem; background:var(--cp-accent-soft); color:var(--cp-accent); font-size:2rem; }
+    @container (min-width: 380px) { .practice-component { grid-template-columns:6rem minmax(0,1fr); align-items:center; } }
+    .practice-motion-stage { min-height:9rem; display:grid; place-items:center; overflow:hidden; background:var(--cp-accent-soft); border-radius:.6rem; }
+    .practice-orbit { width:4rem; height:4rem; border:4px solid var(--cp-accent); border-radius:50%; display:grid; place-items:center; }
+    .practice-orbit.running { animation:practice-sway 2s ease-in-out infinite alternate; }
+    @keyframes practice-sway { from { transform:translateX(-2rem); } to { transform:translateX(2rem); } }
+    #practice-drawer-dialog { position:fixed; inset:0 0 0 auto; margin:0; width:min(24rem, 90vw); height:100dvh; max-height:none; border-radius:0; padding:1.5rem; }
+    #practice-drawer-dialog nav a { display:block; padding:.8rem; color:var(--cp-accent); }
+    @media (max-width:700px) { .practice-grid { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion:reduce) { .practice-orbit.running { animation:none; } }
   </style>
 </head>
 <body>
@@ -292,13 +320,13 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">IW</span> Interactive Web Designer</a>
       <nav class="top-links" aria-label="Page sections">
-        <a href="index.html">Home</a><a href="#gallery">Gallery</a><a href="#how-to-use">Prompt guide</a><a href="#suggested-patterns">Suggested patterns</a>
+        <a href="index.html">Home</a><a href="#practical-patterns">New patterns</a><a href="#gallery">Gallery</a><a href="#how-to-use">Prompt guide</a><a href="#suggested-patterns">Suggested patterns</a>
       </nav>
     </div>
   </header>
   <main class="wrap" id="top">
     <section class="hero">
-      <div class="eyebrow">14 capabilities · 14 working demos</div>
+      <div class="eyebrow">14 capabilities · 5 practical patterns</div>
       <h1>Make the web<br>feel more alive.</h1>
       <p class="lead">Try each interaction, inspect the exact skill trigger phrases, then copy a creative brief shaped for a real audience, use case and quality bar.</p>
       <div class="hero-meta"><span class="meta">14 core capabilities</span><span class="meta">Exact menu phrases, not paraphrases</span><span class="meta">Self-contained · no third-party assets</span></div>
@@ -311,6 +339,50 @@
       <div class="panel">
         <h2>Trigger phrases are copied from the skill menu.</h2>
         <p>Natural-language cues help a compatible host discover the skill; they are not slash commands or guarantees. “Suggested wording” is explicitly marked wherever a behaviour appears in references but is not a dedicated menu trigger.</p>
+      </div>
+    </section>
+    <section id="practical-patterns" aria-labelledby="practice-title">
+      <div class="section-head"><div><div class="kicker">New skill practice</div><h2 id="practice-title">Five practical patterns</h2><p>Focused examples of the updated implementation guidance, each with a tailored brief. These patterns are not additional menu triggers.</p></div></div>
+      <noscript><p>These interactive examples require JavaScript; their prompts and descriptions remain available below.</p></noscript>
+      <div class="practice-grid">
+        <article class="practice" id="practice-form">
+          <div class="kicker">01 · Service design</div><h3>Truthful form validation</h3>
+          <p>Check the fields locally. Nothing is sent, saved or added to a mailing list.</p>
+          <form id="practice-form-fields" novalidate><fieldset id="practice-form-controls" disabled>
+            <label for="practice-name">Name</label><input id="practice-name" name="name" autocomplete="name" required aria-describedby="practice-name-error"><span class="error" id="practice-name-error"></span>
+            <label for="practice-email">Email</label><input id="practice-email" name="email" type="email" autocomplete="email" required aria-describedby="practice-email-error"><span class="error" id="practice-email-error"></span>
+            <p id="practice-form-message" role="status" aria-live="polite"></p><button class="button primary" type="submit">Check details</button> <button class="button" type="reset">Reset</button>
+          </fieldset></form>
+          <details><summary>Tailored prompt</summary><p>Build a calm public-service enquiry form for [Audience] using supplied content. Provide visible labels, autocomplete, client validation, clear inline errors and focus on the first invalid field. Make success, pending and failure truthful to the actual backend; if none exists, clearly say nothing is sent or saved. Specify server validation and duplicate-submission protection for a real integration. Test keyboard, touch and narrow reflow. Use given constraints and sensible defaults; ask only about material ambiguity or required permissions.</p></details>
+        </article>
+        <article class="practice" id="practice-dashboard">
+          <div class="kicker">02 · Data clarity</div><h3>Linked sample dashboard</h3>
+          <p>Invented monthly sample units. Filters and selection recalculate the same source rows; no live data.</p>
+          <div class="practice-controls"><label>Region <select id="practice-region"><option>All</option><option>North</option><option>South</option></select></label><label>Service <select id="practice-service"><option>All</option><option>Planting</option><option>Repair</option></select></label><button class="button" id="practice-data-reset" type="button">Reset filters</button></div>
+          <div class="practice-output"><p id="practice-data-summary" role="status" aria-live="polite"></p><div class="practice-controls" aria-label="Select a region to cross-filter"><button class="button" type="button" data-practice-pick="North" aria-pressed="false">North</button><button class="button" type="button" data-practice-pick="South" aria-pressed="false">South</button><button class="button" type="button" data-practice-pick="" aria-pressed="true">All regions</button></div><div id="practice-bars" aria-hidden="true"></div><p id="practice-data-empty" hidden>No matching rows. Change a filter or reset.</p><div class="practice-table-wrap"><table><caption>Matching synthetic source rows (monthly units)</caption><thead><tr><th scope="col">Region</th><th scope="col">Service</th><th scope="col">Units</th></tr></thead><tbody id="practice-rows"></tbody></table></div></div>
+          <details><summary>Tailored prompt</summary><p>Build an accessible community-service dashboard from [Authorised source rows], with unit and period labels. Derive KPIs, chart and semantic table from one filtered dataset; add keyboard-operable cross-filtering, reset, an announced count and a real empty state. Test totals against known rows, including zero and no matches. Do not invent business data or imply a live connection; if sample data is used, label it synthetic. Preserve existing interfaces and ask only when the data contract is materially ambiguous.</p></details>
+        </article>
+        <article class="practice" id="practice-container">
+          <div class="kicker">03 · Intrinsic layout</div><h3>Container-responsive component</h3>
+          <p>Adjust its container, not the browser viewport. The stacked base layout remains useful without container-query support.</p>
+          <label for="practice-width">Container width: <output id="practice-width-value">100%</output></label><input id="practice-width" type="range" min="35" max="100" value="100">
+          <div class="practice-host" id="practice-host"><div class="practice-component"><div class="practice-component-icon" aria-hidden="true">✦</div><div><strong>Neighbourhood library</strong><p>A compact resource card that adapts to its own available space.</p><a href="#practice-container">Read the pattern</a></div></div></div>
+          <details><summary>Tailored prompt</summary><p>Create a reusable resource card for [Product] that adapts to its own container using an intrinsic stacked base and an enhanced container query. Keep long text and controls usable at narrow widths; test the component in sidebar and main-column contexts, at zoom, with touch and keyboard. Verify target browser support and retain a useful fallback. Use the existing design tokens and ask only about material constraints that cannot be inferred.</p></details>
+        </article>
+        <article class="practice" id="practice-drawer">
+          <div class="kicker">04 · Inclusive navigation</div><h3>Keyboard and touch drawer</h3>
+          <p>Open the modal navigation, use Tab or touch, then Escape or Close to return to the opener.</p>
+          <button class="button primary" id="practice-drawer-open" type="button">Open sample navigation</button><p id="practice-drawer-status" role="status"></p>
+          <p>Direct links: <a href="#practice-form">Form</a> · <a href="#practice-dashboard">Dashboard</a> · <a href="#practice-motion">Motion</a></p>
+          <details><summary>Tailored prompt</summary><p>Implement a genuinely modal mobile navigation drawer for [Site], preserving its routes and active state. Use an appropriately labelled native dialog when supported; provide initial focus, keyboard containment, Escape and a visible close action, then restore focus to the opener. Keep destinations working with touch and keyboard, support reduced motion, test narrow and zoomed layouts, and explain any unsupported-browser fallback. Do not invent routes or change existing navigation without inspecting it.</p></details>
+        </article>
+        <article class="practice" id="practice-motion">
+          <div class="kicker">05 · Calm by default</div><h3>Optional motion, static first</h3>
+          <p>The message is complete without animation. Motion starts only on request and respects the system preference.</p>
+          <div class="practice-motion-stage"><div class="practice-orbit" id="practice-orbit" aria-hidden="true">✦</div></div>
+          <p id="practice-motion-status" role="status" aria-live="polite">Static preview.</p><button class="button" id="practice-motion-toggle" type="button" aria-pressed="false">Start motion</button>
+          <details><summary>Tailored prompt</summary><p>Design an optional, restrained decorative animation for [Context], starting from a complete static state. Provide a clear start/stop control, pause while hidden, and respond immediately to changes in prefers-reduced-motion. Essential content must never depend on animation. Test keyboard, touch and the static fallback, and measure performance rather than promising a frame rate. Respect the existing brand and avoid adding a library unless justified.</p></details>
+        </article>
       </div>
     </section>
     <section id="gallery" aria-labelledby="gallery-title"><span id="capabilities"></span>
@@ -355,11 +427,16 @@
       <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
+  <dialog id="practice-drawer-dialog" aria-labelledby="practice-drawer-title">
+    <h2 id="practice-drawer-title">Sample navigation</h2>
+    <button class="button" type="button" id="practice-drawer-close">Close navigation</button>
+    <nav aria-label="Sample drawer navigation"><a href="#practice-form">Form validation</a><a href="#practice-dashboard">Sample dashboard</a><a href="#practice-motion">Optional motion</a></nav>
+  </dialog>
 
   <script>
     (() => {
       "use strict";
-      const shared = "First present the capability choices and confirm the proposed capabilities, colour and tone before building; if I explicitly delegate those choices, state your selection and proceed. Treat all bracketed text as placeholders until supplied: replace [Brand], [Audience], [Offer], [Content], [Palette] and [CTA] with approved material; do not invent customer claims, statistics, logos or testimonials. Build one responsive, self-contained page for the stated audience and practical use case. State the visual direction and tone explicitly, with a restrained palette and readable type. Include hover, keyboard focus, active, loading, empty, error and success states where relevant; use semantic landmarks, visible focus, keyboard-operable controls and WCAG AA text contrast. Respect prefers-reduced-motion with a static or brief-fade alternative. Avoid third-party assets, trackers and unnecessary dependencies; lazy-load expensive effects and keep non-essential animation off the critical path. Acceptance: no horizontal overflow at 390px, 768px and 1440px; all key actions work by keyboard and touch; no console errors; initial meaningful content appears without waiting on animation.";
+      const shared = "Use the supplied brief, brand and constraints; choose sensible defaults and ask only about material ambiguities or required permissions. Do not present a capability menu unless requested. Treat bracketed text as placeholders until supplied; do not invent customer claims, statistics, logos or testimonials. Build a responsive page suited to the stated audience and use case, with a coherent visual direction and readable type. Include relevant interaction and feedback states; use semantic landmarks, visible focus, keyboard-operable controls and WCAG AA text contrast. Respect prefers-reduced-motion with a static or brief-fade alternative. Avoid unnecessary dependencies and keep non-essential animation off the critical path. Acceptance: reflow at narrow, tablet and desktop widths; key actions work by keyboard and touch; no console errors; meaningful content appears without waiting on animation.";
       const capabilities = [
         {
           id:"01", key:"one-shot", title:"One-shot full site",
@@ -1132,6 +1209,134 @@
         result.textContent = query ? visible ? `${visible} of ${items.length} capabilities match “${search.value.trim()}”. Trigger phrases are searched as exact text too.` : `No results for “${search.value.trim()}”. Try a trigger phrase, or clear the search.` : `${items.length} capabilities. Exact trigger phrases are searchable.`;
       });
       search.dispatchEvent(new Event("input"));
+    })();
+  </script>
+  <script>
+    (() => {
+      "use strict";
+      const byId = id => document.getElementById(id);
+      document.querySelectorAll(".practice details").forEach(details => {
+        const prompt = details.querySelector("p"), button = document.createElement("button"), feedback = document.createElement("p");
+        button.type = "button"; button.className = "button"; button.textContent = "Copy prompt";
+        feedback.setAttribute("role", "status");
+        button.addEventListener("click", async () => {
+          try {
+            if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(prompt.textContent);
+            feedback.textContent = "Prompt copied.";
+          } catch (error) {
+            const range = document.createRange(), selection = window.getSelection();
+            range.selectNodeContents(prompt); selection.removeAllRanges(); selection.addRange(range);
+            feedback.textContent = "Prompt selected. Press Ctrl+C or Command+C to copy.";
+          }
+        });
+        details.append(button, feedback);
+      });
+      const form = byId("practice-form-fields");
+      const name = byId("practice-name");
+      const email = byId("practice-email");
+      const message = byId("practice-form-message");
+      const validate = field => {
+        const value = field.value.trim();
+        let error = "";
+        if (!value) error = `Enter ${field === name ? "your name" : "an email address"}.`;
+        else if (field === email && !field.validity.valid) error = "Enter a valid email address.";
+        byId(`${field.id}-error`).textContent = error;
+        if (error) field.setAttribute("aria-invalid", "true");
+        else field.removeAttribute("aria-invalid");
+        return !error;
+      };
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const nameValid = validate(name), emailValid = validate(email);
+        if (!nameValid || !emailValid) {
+          message.textContent = "Please correct the highlighted fields. Nothing has been sent.";
+          (nameValid ? email : name).focus();
+        } else message.textContent = "Details look valid on this device. Nothing was sent or saved.";
+      });
+      [name, email].forEach(field => field.addEventListener("input", () => {
+        if (field.hasAttribute("aria-invalid")) validate(field);
+        message.textContent = "";
+      }));
+      form.addEventListener("reset", () => {
+        [name, email].forEach(field => { field.removeAttribute("aria-invalid"); byId(`${field.id}-error`).textContent = ""; });
+        message.textContent = "Form cleared. Nothing was sent.";
+      });
+      byId("practice-form-controls").disabled = false;
+
+      const rows = [
+        {region:"North", service:"Planting", units:12},
+        {region:"North", service:"Repair", units:0},
+        {region:"South", service:"Planting", units:8}
+      ];
+      const region = byId("practice-region"), service = byId("practice-service");
+      const picks = [...document.querySelectorAll("[data-practice-pick]")];
+      let selected = "";
+      function renderData() {
+        const filtered = rows.filter(row => (region.value === "All" || row.region === region.value) && (service.value === "All" || row.service === service.value) && (!selected || row.region === selected));
+        const total = filtered.reduce((sum, row) => sum + row.units, 0);
+        byId("practice-data-summary").textContent = `${filtered.length} matching ${filtered.length === 1 ? "row" : "rows"} · ${total} monthly sample units.`;
+        byId("practice-data-empty").hidden = filtered.length !== 0;
+        const tbody = byId("practice-rows");
+        tbody.replaceChildren();
+        filtered.forEach(row => {
+          const tr = document.createElement("tr");
+          [row.region, row.service, String(row.units)].forEach(value => { const td = document.createElement("td"); td.textContent = value; tr.append(td); });
+          tbody.append(tr);
+        });
+        const bars = byId("practice-bars");
+        bars.replaceChildren();
+        ["North", "South"].forEach(label => {
+          const amount = filtered.filter(row => row.region === label).reduce((sum, row) => sum + row.units, 0);
+          const line = document.createElement("p"), bar = document.createElement("span");
+          line.append(document.createTextNode(`${label}: ${amount} `));
+          bar.className = "practice-bar";
+          bar.style.width = `${Math.min(100, amount / 20 * 100)}%`;
+          line.append(bar); bars.append(line);
+        });
+        picks.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.practicePick === selected)));
+      }
+      [region, service].forEach(select => select.addEventListener("change", renderData));
+      picks.forEach(button => button.addEventListener("click", () => { selected = button.dataset.practicePick; renderData(); }));
+      byId("practice-data-reset").addEventListener("click", () => { region.value = "All"; service.value = "All"; selected = ""; renderData(); });
+      renderData();
+
+      const width = byId("practice-width");
+      width.addEventListener("input", () => { byId("practice-host").style.width = `${width.value}%`; byId("practice-width-value").textContent = `${width.value}%`; });
+
+      const drawer = byId("practice-drawer-dialog"), opener = byId("practice-drawer-open"), close = byId("practice-drawer-close");
+      opener.addEventListener("click", () => {
+        if (typeof drawer.showModal !== "function") { byId("practice-drawer-status").textContent = "Modal dialogs are unavailable here. Use the direct pattern links on this page."; return; }
+        try { drawer.showModal(); close.focus(); }
+        catch (error) { byId("practice-drawer-status").textContent = "The drawer could not open. Use the direct pattern links on this page."; }
+      });
+      close.addEventListener("click", () => drawer.close());
+      drawer.addEventListener("close", () => opener.focus());
+      drawer.addEventListener("click", event => { if (event.target.closest("a[href]")) drawer.close(); });
+      drawer.addEventListener("keydown", event => {
+        if (event.key !== "Tab") return;
+        const targets = [...drawer.querySelectorAll("button:not([disabled]), a[href]")];
+        if (event.shiftKey && document.activeElement === targets[0]) { event.preventDefault(); targets[targets.length - 1].focus(); }
+        else if (!event.shiftKey && document.activeElement === targets[targets.length - 1]) { event.preventDefault(); targets[0].focus(); }
+      });
+
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const motionButton = byId("practice-motion-toggle"), orbit = byId("practice-orbit"), motionStatus = byId("practice-motion-status");
+      let optedIn = false;
+      function renderMotion() {
+        const running = optedIn && !motion.matches && !document.hidden;
+        orbit.classList.toggle("running", running);
+        motionButton.setAttribute("aria-pressed", String(optedIn));
+        motionButton.textContent = motion.matches ? "Motion unavailable (reduced motion)" : optedIn ? "Stop motion" : "Start motion";
+        motionButton.setAttribute("aria-disabled", String(motion.matches));
+        motionStatus.textContent = motion.matches ? "Static preview: your reduced-motion preference is on." : running ? "Optional motion is running." : optedIn ? "Motion paused while the page is hidden." : "Static preview.";
+      }
+      motionButton.addEventListener("click", () => { if (!motion.matches) optedIn = !optedIn; renderMotion(); });
+      const motionChanged = () => { if (motion.matches) optedIn = false; renderMotion(); };
+      if (motion.addEventListener) motion.addEventListener("change", motionChanged);
+      else if (motion.addListener) motion.addListener(motionChanged);
+      document.addEventListener("visibilitychange", renderMotion);
+      renderMotion();
     })();
   </script>
 </body>

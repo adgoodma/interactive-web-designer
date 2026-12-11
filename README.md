@@ -13,6 +13,8 @@ This repository contains skill instructions, reference templates and a hosted sh
 | [Homepage](https://adgoodma.github.io/interactive-web-designer/) | Rendered showcase overview |
 | [Examples guide](https://adgoodma.github.io/interactive-web-designer/Examples.html) | Searchable guide to capabilities, trigger phrases, prompts, and demos |
 | [SKILL.md](SKILL.md) | Skill metadata, triggers, design workflow, and guardrails |
+| [references/expert-web-practice.md](references/expert-web-practice.md) | Implementation, accessibility, safety, and quality contract |
+| [references/research-sources.md](references/research-sources.md) | Primary sources and capability guidance |
 | [references/transitions.md](references/transitions.md) | Transition patterns, tooling, and reduced-motion guidance |
 | [references/react-bits.md](references/react-bits.md) | React Bits component catalogue and integration guidance |
 | [references/liquid-glass.md](references/liquid-glass.md) | Liquid Glass design system and implementation examples |
@@ -71,7 +73,7 @@ Generated experiences may use third-party libraries or CDNs. Check their current
 
 ```text
 Use interactive-web-designer to plan a premium interactive landing page.
-Start by confirming the capabilities, colour palette, and tone.
+Use your judgement for the capability, palette, and tone; ask only when a consequential choice is unclear.
 ```
 
 ```text
@@ -84,7 +86,7 @@ Create a Power BI-style HTML report with slicers and cross-filtered visuals.
 This is an HTML prototype, not a live Power BI report.
 ```
 
-The skill starts with capability, colour, and tone alignment before building. Review generated work for responsive layout, keyboard access, contrast, reduced motion, performance, data accuracy, and third-party rights before sharing or deploying it.
+The skill aligns its approach proportionately to the request rather than requiring a confirmation for every choice. Review generated work for responsive layout, keyboard access, contrast, reduced motion, performance, data accuracy, and third-party rights before sharing or deploying it.
 
 ## Rights and attribution
 
