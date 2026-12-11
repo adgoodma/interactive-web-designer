@@ -12,6 +12,7 @@ This repository contains skill instructions, reference templates and a hosted sh
 |---|---|
 | [Homepage](https://adgoodma.github.io/interactive-web-designer/) | Rendered showcase overview |
 | [Examples guide](https://adgoodma.github.io/interactive-web-designer/Examples.html) | Searchable guide to capabilities, trigger phrases, prompts, and demos |
+| [Capability updates](CAPABILITY-UPDATES.md) | Dated history of new capabilities, enhancements and showcase examples |
 | [SKILL.md](SKILL.md) | Skill metadata, triggers, design workflow, and guardrails |
 | [references/expert-web-practice.md](references/expert-web-practice.md) | Implementation, accessibility, safety, and quality contract |
 | [references/research-sources.md](references/research-sources.md) | Primary sources and capability guidance |
