@@ -4,7 +4,7 @@ The detailed system behind the skill's **Liquid mode**. Use it whenever the user
 the word **"Liquid"** (any case — "Liquid", "make it liquid", "liquid glass", "Liquid dashboard") or
 asks for **glassmorphism**. Apply it to whatever they asked for: a landing page, dashboard, app UI,
 card, button set, toolbar, widget grid, and so on. Everything else in the main skill still applies
-(Phase 0 alignment, design-system-first, states-complete, Vision QA, delivery via the html skill).
+(proportionate alignment, design-system-first, states-complete and Vision QA).
 
 ---
 
@@ -199,10 +199,10 @@ mode: deep indigo/plum base with neon-ish orbs. Keep one accent colour for CTAs.
 Blur alone is glassmorphism. Liquid Glass *bends* what is behind it — strongest at the rim
 (edge-lensing), almost clear in the centre.
 
-**Support reality:** `backdrop-filter: url(#svg-filter)` renders only in **Chromium** (Chrome,
-Edge, Opera, Arc). Safari and Firefox ignore or drop it, and `@supports` cannot be trusted to
-detect it (some engines report support but render nothing). So: **CSS gives everyone the blur
-(section 2); JS upgrades Chromium to refraction.**
+**Support reality:** SVG filters in `backdrop-filter` vary by browser, version and deployment;
+syntax support and user-agent strings do not prove correct rendering. Start with solid/blur
+surfaces. Enable the experimental filter only for a deployment with a reliable rendering
+capability check or a deliberately tested browser support policy; otherwise keep the baseline.
 
 ### 4a. Edge-lensing displacement map (per element)
 
@@ -212,8 +212,8 @@ detect it (some engines report support but render nothing). So: **CSS gives ever
 </svg>
 ```
 ```js
-// Liquid Glass refraction — Chromium only, graceful no-op elsewhere.
-const LG_CHROMIUM = !!navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand));
+// Opt in only after implementing a reliable rendering check or tested support policy.
+const LG_REFRACTION_VERIFIED = false;
 const LG_REDUCED  = matchMedia('(prefers-reduced-transparency: reduce)').matches;
 
 function lensMap(w, h, r, band) {               // radial edge-lens displacement map
@@ -240,7 +240,7 @@ function lensMap(w, h, r, band) {               // radial edge-lens displacement
 }
 
 function liquify(el, { scale = 70, band = 28, blur = 3, chroma = false } = {}) {
-  if (!LG_CHROMIUM || LG_REDUCED) return;            // others keep the CSS blur tier
+  if (!LG_REFRACTION_VERIFIED || LG_REDUCED) return;  // keep the CSS blur tier
   const { width: w, height: h } = el.getBoundingClientRect();
   const W = Math.round(w), H = Math.round(h);
   const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, W / 2, H / 2);
@@ -690,14 +690,14 @@ Never ask for real brand logos or Apple's own icons/wallpapers in the prompt.
 - [ ] Tier stated (Liquid / Glassmorphism / mixed) and justified by density & performance.
 - [ ] Vivid background present behind every glass surface (gradient, orbs or photo) — no flat fills.
 - [ ] Tokens defined once in `:root` with a dark-mode override; components use only tokens.
-- [ ] Refraction works in Chromium and falls back cleanly to blur in Safari and Firefox (checked in at least one non-Chromium engine or by disabling the JS gate).
+- [ ] Refraction is enabled only on verified target configurations; the baseline works when disabled.
 - [ ] Specular highlight follows the pointer; tilt only after an explicit user opt-in on mobile.
 - [ ] Adaptive tint flips text/tint correctly as the glass passes over light and dark regions.
 - [ ] Motion uses the spring/jelly easing; press squish, tab-indicator flow and sheet-from-trigger behave; gooey filter never touches text or a glass parent.
 - [ ] Text contrast ≥ 4.5:1 over the worst-case backdrop; scrims added where needed.
 - [ ] `prefers-reduced-transparency`, `prefers-reduced-motion`, `prefers-contrast`, `forced-colors` and both colour schemes all verified.
-- [ ] ≤ 3 blurred layers stacked anywhere; ≤ ~10 refracting elements per view; scrolling holds 60fps.
+- [ ] Blur and refraction are bounded and profiled on representative devices.
 - [ ] Visible focus rings on every glass control; keyboard-operable tabs, toggles, sliders, sheets.
 - [ ] Hover / focus / active / loading / empty / error / success states designed.
 - [ ] No Apple icons, SF Symbols, wallpapers or embedded SF Pro font; any Figma-kit asset credited (CC BY 4.0).
-- [ ] Vision QA run (render, breakpoints, states) and the file confirmed in `output/` before delivery.
+- [ ] Vision QA run (render, breakpoints, states) and the file confirmed at its actual destination.

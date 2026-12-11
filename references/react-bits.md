@@ -19,11 +19,13 @@ skill can reach for a ready-made React Bits piece instead of building an effect 
 - **AI-friendly:** designed to work with Cursor, GitHub Copilot, and v0 — describe what you need,
   drop it in, ship.
 - **Official ports:** Vue -> [vue-bits.dev](https://vue-bits.dev); Svelte -> [sveltebits.xyz](https://sveltebits.xyz).
-- **License:** MIT + Commons Clause — free for personal and commercial use.
+- **Licence:** check the [current upstream terms](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md)
+  before use. The reviewed terms permit use in applications, but restrict redistribution of
+  components (including ports), tools, sounds and standalone exports.
 
 > React Bits is React-first. This skill's default delivery is a single-file `.html` via the **html**
-> skill — so when a build is vanilla HTML/CSS/JS, **port the React Bits effect** (recreate the
-> animation/shader in vanilla JS or CSS from the component's technique) rather than importing JSX.
+> skill — so for vanilla HTML/CSS/JS, create an original effect or, where the actual licence
+> permits the intended use and distribution, adapt a component with required notices.
 > When the target *is* a React/Vite app, hand the component list to **app-builder** and install via
 > the shadcn/jsrepo CLI. Either way, React Bits is the reference vocabulary for the effect.
 
@@ -93,9 +95,9 @@ lightning), and retro/glitch (faulty terminal, letter glitch, dither, grainient)
 2. **Pick the variant** that fits the target project (`JS-CSS` / `JS-TW` / `TS-CSS` / `TS-TW`).
 3. **React target ->** install via `npx shadcn@latest add @react-bits/<Name>-<Variant>` (or jsrepo)
    and customize props; hand the list to **app-builder** for multi-route apps.
-   **Vanilla `.html` target ->** recreate the effect's technique in vanilla JS/CSS/WebGL (React Bits
-   is the design reference), or use **Background Studio** to export a background as code/video.
+   **Vanilla `.html` target ->** create an original effect, or use a permitted export/adaptation
+   only after checking the relevant restrictions on redistribution and the intended deliverable.
 4. **Keep it performant & inclusive** — lazy-load heavy WebGL backgrounds, cap them to one hero
    moment, and always ship a `prefers-reduced-motion` fallback (a static gradient / first frame).
-5. **Attribution:** React Bits is MIT + Commons Clause — free for personal & commercial use; keep
-   the license notice when you copy source verbatim.
+5. **Licence and attribution:** check current component, asset and tool terms; preserve required
+   notices for copies or substantial portions, including modifications where applicable.

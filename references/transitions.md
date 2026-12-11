@@ -3,8 +3,8 @@
 A working catalogue of the web transitions used in award-winning sites and design-showcase
 reels — with what each looks like, how it's built, the library to reach for, and its
 reduced-motion fallback. Pair with the main skill's motion and delight guidance. Every
-transition below must ship a `prefers-reduced-motion` alternative (usually an instant cut or a
-short fade) and animate `transform`/`opacity`/`clip-path` for 60fps.
+transition must provide a reduced-motion alternative and a functional static fallback.
+Profile actual rendering; `clip-path` and filters can be costly and no frame rate is guaranteed.
 
 ---
 
@@ -41,8 +41,8 @@ Then match it to a family below. Most "wow" transitions are a **timeline of simp
 
 **Cross-document** transitions (multi-page sites) work natively with the **View Transitions API**
 (`@view-transition { navigation: auto }`) in supported browsers; use **Barba.js** or **Swup** to
-intercept navigation and run a GSAP timeline everywhere else. Always keep a preloader/overlay so
-the incoming page's assets are ready before the reveal.
+intercept navigation and run a GSAP timeline only where needed. Navigation must still work
+without transitions and must not wait on a decorative preloader.
 
 ## B. Section & scroll transitions (within one page)
 
@@ -55,8 +55,7 @@ the incoming page's assets are ready before the reveal.
 | Parallax layers | Layers move at different speeds, implying depth | GSAP/Lenis; CSS scroll-driven animations |
 | Scrubbed media | An image sequence or video scrubs frame-by-frame with scroll | ScrollTrigger + `<video>` `currentTime` / canvas frames |
 
-Pair scroll transitions with **Lenis** for smooth, programmable scrolling so scrubbed values feel
-controllable rather than jumpy.
+Prefer native scrolling; add programmable scrolling only when justified and validated.
 
 ## C. Image & media transitions
 
@@ -111,15 +110,16 @@ controllable rather than jumpy.
   timeline so the transition feels composed, not sequential.
 - **Orchestrate with a timeline.** Use one GSAP timeline (or an `AnimatePresence`/View Transition)
   per transition so enter and exit are coordinated and reversible.
-- **Performance.** Animate only `transform`, `opacity`, `clip-path`, and `filter`; add
-  `will-change` sparingly and remove it after; debounce scroll/resize; lazy-load heavy media.
+- **Performance.** Prefer `transform`/`opacity` where appropriate and profile; clip paths,
+  filters and even composited layers can be expensive. Use `will-change` sparingly, clean up
+  resources and lazy-load noncritical heavy media.
 - **Accessibility (non-negotiable).** Wrap every non-essential transition in
   `@media (prefers-reduced-motion: reduce)` with an instant cut or short fade; keep focus order
   correct through route/menu transitions; never trap keyboard users behind an animation.
 
 ## Library cheat-sheet
 
-- **GSAP** (+ ScrollTrigger, Flip, Observer) — the default engine for timelines, scroll, and FLIP.
+- **GSAP** (+ ScrollTrigger, Flip, Observer) — optional for complex timelines, scroll, and FLIP.
 - **Lenis** — smooth, programmable scrolling to pair with scroll transitions.
 - **View Transitions API** — native same- and cross-document page/shared-element transitions.
 - **Barba.js / Swup** — intercept navigation to run custom page transitions on multi-page sites.

@@ -6,9 +6,11 @@ looks and behaves like a premium modern Power BI report — 16:9 canvas feel, de
 slicers, KPI cards and a library of hand-built SVG visuals with cross-filtering. **No external
 dependencies** (no chart libraries, fonts or CDNs) so the file opens anywhere.
 
-> This is a *designed HTML report in the Power BI visual language* — not a .pbix and not a live
-> connection. If the user wants numbers from their real Power BI model, fetch them first with the
-> **powerbi** skill, then pour them into the `DATA` object here.
+> This is a **sample-only prototype**, not a .pbix, a live connection or a production report.
+> Its slicers synthesize results using factors and jitter rather than filtering real facts; some
+> states and interactions require further accessibility and security work. Never substitute
+> real figures into this template or remove the sample label. Real reports require a separately
+> implemented, source-based aggregation pipeline and independently verified controls.
 
 ## 1. Page anatomy
 
@@ -88,7 +90,7 @@ Every visual is a pure function in `V` returning SVG/HTML; all elements carry `d
 
 | Feature | How the template does it |
 |---|---|
-| Slicers filter all visuals | Region / Segment / Month / Period update `S`; `ctx()` derives a volume factor + deterministic jitter; every page re-renders from `DATA` |
+| Simulated slicers | Region / Segment / Month / Period update `S`; `ctx()` derives a synthetic factor + jitter. This demonstrates appearance only, not real filtering. |
 | Cross-filtering | Click/Enter on any `[data-cat]` (donut slice, bar, legend item, node, row) sets `S.hl`; page gets `.has-hl` and every non-matching element dims to 22%. A highlighted **segment or region also re-computes the KPIs**. Click again / Esc / empty card space clears |
 | Rich tooltips | `data-tip="Title\nline\nline"` on marks; shown on hover **and keyboard focus** |
 | Animated entry | `grow-y`, `grow-x`, `draw` (stroke-dash), `spin-in`, staggered `animation-delay`; cards rise in |
@@ -102,22 +104,20 @@ Every visual is a pure function in `V` returning SVG/HTML; all elements carry `d
 
 ## 5. Data — one swappable object
 
-All numbers live in `const DATA = {…}` at the top of the script, flagged `sample: true`. The
-"Sample data" chip and the Definitions dialog announce it. To use real data:
-
-1. Keep the shape (`months`, `dims`, `periodMult`, and one block per page) and replace values;
-   set `sample:false` — the chip disappears.
-2. For row-level data, replace `ctx()` with a real aggregation (filter fact rows by `S.region`,
-   `S.segment`, `S.month`, `S.period`, then sum) — the visual functions don't change.
-3. **Never invent business figures and present them as real.** Sample data stays labelled.
+All numbers are illustrative. The prototype is permanently labelled "Sample data".
+For a real report, design and implement a separate data model with actual source rows or
+verified aggregates, period definitions and filters, correct units and missing/error states.
+Rebuild visual functions as necessary, eliminate synthetic scaling/jitter, and verify every
+calculation and interaction against known source-based examples. Review all user-provided data
+rendering for XSS, and test keyboard/focus/modal behaviour. Never relabel this example as real.
 
 ## 6. Build workflow
 
-1. Phase 0 of the main skill still runs: confirm pages, theme preset (or brand colours) and data
-   source (sample vs user data / Power BI via the powerbi skill).
+1. Determine pages, theme and data source from the brief. If real data is requested, build a
+   separate source-grounded implementation rather than modifying the sample data flag.
 2. Pick each page's **title phrase + subtitle**, its 4 KPIs and 3–6 visuals from the library.
 3. Start from the template below; add/remove pages in `PAGES` + rail buttons; set `THEME`.
-4. Deliver via the html skill into `output/`; run Vision QA at 1440, 1100 and 390px widths.
+4. Follow host delivery rules; run visual and interaction QA at desktop and mobile widths.
 
 ## 7. Template — self-contained HTML/CSS/JS (3 pages, 3 themes, no dependencies)
 
@@ -293,8 +293,8 @@ dialog::backdrop{background:rgba(15,27,45,.45)}
 
 <script>
 /* =====================================================================
-   5. DATA — ONE swappable object. Everything below is SAMPLE data.
-   Replace with the user's data (same shape) and set sample:false.
+   5. SAMPLE-ONLY DATA. The simulated filters are not real aggregation.
+   Do not substitute real data into this example.
    ===================================================================== */
 const DATA = {
   sample: true,
@@ -547,7 +547,7 @@ function slicerHTML(){
 }
 function render(){
   const P=DATA[S.page]; document.body.dataset.theme=THEME[S.page];
-  $('#h1').innerHTML=esc(P.title)+(DATA.sample?'<span class="sample" title="Illustrative sample data">Sample data</span>':'');
+  $('#h1').innerHTML=esc(P.title)+'<span class="sample" title="Illustrative sample data">Sample data</span>';
   $('#subtitle').textContent=P.subtitle;
   $('#slicers').innerHTML=slicerHTML();
   $('#grid').innerHTML=PAGES[S.page](ctx()).join('');
@@ -576,7 +576,7 @@ document.addEventListener('click', e=>{
   const lg=t.closest('[data-legend]'); if(lg){ const [id,k]=lg.dataset.legend.split('|'); if(!S.hidden[id+k] && lg.parentElement.querySelectorAll('[aria-pressed="true"]').length===1) return; /* keep >=1 series visible */ S.hidden[id+k]=!S.hidden[id+k]; render(); return; }
   const ex=t.closest('[data-expand]'); if(ex){ const c=$('#c-'+ex.dataset.expand); if(focused===c){exitFocus();return;} exitFocus(); focused=c; c.classList.add('focus'); $('#scrim').classList.add('show'); ex.focus(); return; }
   if(t.closest('#scrim')){ exitFocus(); return; }
-  if(t.closest('#defsBtn')){ $('#defsBody').innerHTML=`<p>${DATA.sample?'<b>All figures are illustrative sample data.</b> ':''}Swap the <code>DATA</code> object to use real figures.</p><table>${DATA.definitions.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`; $('#defs').showModal(); return; }
+  if(t.closest('#defsBtn')){ $('#defsBody').innerHTML=`<p><b>All figures and filter results are illustrative sample data.</b></p><table>${DATA.definitions.map(([a,b])=>`<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</table>`; $('#defs').showModal(); return; }
   const cf=t.closest('[data-cat]'); if(cf){ S.hl = S.hl===cf.dataset.cat ? null : cf.dataset.cat; render(); return; }
   if(t.closest('.grid') && !t.closest('button') && S.hl){ S.hl=null; render(); }   // click empty card space clears cross-filter
 });
@@ -604,10 +604,10 @@ render();
 
 ## 8. Pre-delivery checklist
 
-- [ ] Title phrase + subtitle per page; "Sample data" chip present unless real data supplied
+- [ ] Title phrase + subtitle per page; "Sample data" chip always present
 - [ ] Every slicer changes every visual on the page; Reset restores defaults
 - [ ] Cross-filter highlight/dim works from donut, bars, legend, nodes and table rows; Esc clears
 - [ ] Tooltips on hover and keyboard focus; KPI count-up; entry animations stop under reduced motion
 - [ ] Chart ⇄ Table and metric toggles work; focus mode opens/closes with focus return
-- [ ] Reflows to 2 and 1 columns without overflow; no external requests (single file in `output/`)
+- [ ] Reflows to 2 and 1 columns without overflow; no external requests for portable delivery
 - [ ] Status colours used only for status; one theme hue otherwise; tabular numerals

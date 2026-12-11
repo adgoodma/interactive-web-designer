@@ -71,7 +71,9 @@ to `rgba(255,255,255,.55)` fill, dark text, white edge and a pale backdrop.
 
 ## 6. Template — self-contained HTML/CSS/JS (no external dependencies)
 
-Copy, then adapt the title, items, icons and accent. Deliver via the html skill into `output/`.
+Adapt the title, items, icons and accent. This is a starting point, not an audited component:
+verify semantics, keyboard/focus behaviour, storage failures and the actual host environment.
+Follow the host's available delivery tools and requested destination.
 
 ```html
 <!doctype html>
@@ -370,4 +372,4 @@ When the user asks for the glass nav inside a report (see
 - [ ] Collapse/expand animates smoothly, tooltips appear in rail mode (mouse + keyboard)
 - [ ] Mobile drawer opens/closes; Esc works; focus returns
 - [ ] Reduced motion / transparency fallbacks verified; contrast ≥ 4.5:1
-- [ ] No external fonts, icon CDNs or brand assets — single self-contained file in `output/`
+- [ ] No external fonts, icon CDNs or unauthorised assets when self-contained delivery is required
